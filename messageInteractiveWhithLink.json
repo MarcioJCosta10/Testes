@@ -1,0 +1,37 @@
+{
+  "recipient_type": "individual",
+  "type": "interactive",
+  "interactive": {
+      "type": "button",
+      "header": {
+          "type": "image",
+          "image": {
+              "link": "http(s)://i.ibb.co/0qLjQ8k/Whats-App-Image-2022-10-17-at-09-55-05.jpg"
+          }
+      },
+      "body": {
+          "text": "Teste"
+      },
+      "footer": {
+          "text": "Teste"
+      },
+      "action": {
+          "buttons": [
+              {
+                  "type": "reply",
+                  "reply": {
+                      "id": "ID 1.1",
+                      "title": "Sim"
+                  }
+              },
+              {
+                  "type": "reply",
+                  "reply": {
+                      "id": "ID 1.2",
+                      "title": "Não"
+                  }
+              }
+          ]
+      }
+  }
+}

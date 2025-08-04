@@ -1,0 +1,73 @@
+{
+  "recipient_type": "individual",
+  "type": "interactive",
+  "interactive": {
+    "type": "list",
+    "body": {
+      "text": "Com um *ingresso*, você pode passar um dia inteiro no *parque!* ✨\n\nA *diversão* por aqui é sem limites. 😎\n\n*O você gostaria de saber?*"
+    },
+    "footer": {
+      "text": "Clique aqui para visualizar."
+    },
+    "action": {
+      "button": "👉 Opções:",
+      "sections": [
+        {
+          "title": "Informações úteis 📄",
+          "rows": [
+            {
+              "id": "ID 1.1",
+              "title": "🛒 Comprar",
+              "description": "Compre agora e se prepare para dias incríveis!"
+            },
+            {
+              "id": "ID 1.2",
+              "title": "💲 Valores",
+              "description": "Consulte nossas ofertas e condições especiais!"
+            },
+            {
+              "id": "ID 1.3",
+              "title": "🛍 O que inclui?",
+              "description": "Veja o que está incluso no seu ingresso."
+            },
+            {
+              "id": "ID 1.4",
+              "title": "💰 Formas para pagar",
+              "description": "Saiba quais são nossas formas para pagamento do seu ingresso."
+            },
+            {
+              "id": "ID 1.5",
+              "title": "🎫 Tipos de ingresso",
+              "description": "Confira os tipos de ingressos disponíveis."
+            },
+            {
+              "id": "ID 1.6",
+              "title": "🎁 Descontos",
+              "description": "Quer um desconto? Olhe nossas condições especiais."
+            },
+            {
+              "id": "ID 1.7",
+              "title": "⚠️ Erros ao comprar",
+              "description": "Está com algum problema? Vamos resolver isso já!"
+            },
+            {
+              "id": "ID 1.8",
+              "title": "🔄 Cancele revalide",
+              "description": "Consulte as instruções de cancelamento e revalidação de ingressos."
+            }
+          ]
+        },
+        {
+          "title": "Outros ✨",
+          "rows": [
+            {
+              "id": "ID 1.9",
+              "title": "🏁 Volte ao início",
+              "description": "Retorne ao início do atendimento."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+Bloco #Erro IXC - CPF existente
+
+{
+  "recipient_type": "individual",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "body": {
+      "text": "🤖 Ops! Localizei um *cadastro em nossa base* no *CPF* informado.\n\nEstá em nome de: *{{dataUserExists@nameUser}}*\nNo endereço: *{{dataUserExists@endCadastro}}*, *{{dataUserExists@numberCadastro}}*.\n\n*Como você deseja prosseguir?*:"
+    },
+    "footer": {
+      "text": "Use os botões abaixo para responder"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "ID 1.1",
+            "title":"Novo ponto no CPF 🚀"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "ID 1.2",
+            "title":"Digitar outro CPF 🔄"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "ID 1.3",
+            "title":"Com atendente 🧑‍💻"
+          }
+        }
+      ]
+    }
+  }
+}
+
+
+variavel reDefine telefoneSecundario Nao informado.
+
+telefoneSecundario
+Nao informado.
+
+
+Se
+Resposta do usuário
+Condição
+Igual a
+Digitar outro CPF 🔄
+
+E
+Se
+Variável
+Condição
+Não existe
+telefoneSecundario
+
+Condição de saída:
+Se
+Resposta do usuário
+Condição
+Igual a
+Digitar outro CPF 🔄 ×
+
+E
+Se
+Variável
+Condição
+Igual a
+typePlan
+planResidencia ×
+
+Ir para
+#Confirmar dados informados para contratação.
+
+outra condição saída
+Se
+Resposta do usuário
+Condição
+Igual a
+Digitar outro CPF 🔄
+
+E
+Se
+Variável
+Condição
+Igual a
+typePlan
+planCondominio 
+
+Ir para
+#Confirmar os dados contratação condomínio.

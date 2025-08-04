@@ -1,0 +1,72 @@
+{
+  "type":"template",
+  "template":{
+     "namespace":"8bbaeef0_0b04_409b_b07f_18363274ef99",
+     "name":"contato_direto_gerencia",
+     "language":{
+        "code":"pt_BR",
+        "policy":"deterministic"
+     },
+     "components":[
+        {
+            "type": "body",
+            "parameters": [
+                {
+                    "type": "text",
+                    "text": "{{variable1}}"
+                },
+                {
+                  "type": "text",
+                  "text": "{{variable2}}"
+                },
+                {
+                    "type": "text",
+                    "text": "{{variable3}}"
+                },
+                {
+                    "type": "text",
+                    "text": "{{variable4}}"
+                },
+                {
+                    "type": "text",
+                    "text": "{{variable4}}"
+                }
+
+            ]
+        },
+        {
+            "type": "button",
+            "sub_type": "quick_reply",
+            "index": 0,
+            "parameters": [
+                {
+                    "type": "payload",
+                    "payload": "Sim, encerrar."
+                }
+            ]
+        },
+        {
+            "type": "button",
+            "sub_type": "quick_reply",
+            "index": 1,
+            "parameters": [
+                {
+                    "type": "payload",
+                    "payload": "Não, prosseguir."
+                }
+            ]
+        },
+        {
+            "type": "button",
+            "sub_type": "quick_reply",
+            "index": 2,
+            "parameters": [
+                {
+                    "type": "payload",
+                    "payload": "Voltar."
+                }
+            ]
+          }
+    ]
+  }
+}

@@ -1,0 +1,3368 @@
+{
+  "flow": {
+    "onboarding": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "7bc29ddc-4da6-4a2c-bb18-6defceb754c7",
+                "type": "text/plain",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": false,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "dfee1991-c837-4384-b5a0-ca391e9e1154",
+          "typeOfStateId": "state",
+          "$connId": "con_3",
+          "$id": "88fc3bf4-a7cb-49e7-9310-6aadfea6084c",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["true"],
+              "variable": "finishedForInactivity"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "dfee1991-c837-4384-b5a0-ca391e9e1154",
+          "typeOfStateId": "state",
+          "$connId": "con_8",
+          "$id": "1233fc98-0aeb-4831-bb02-d09060c02889",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["true"],
+              "variable": "origemIsEvaluation"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "62a9e7ff-ea69-49b1-b827-7d51161590b6",
+          "typeOfStateId": "state",
+          "$id": "a331590b-7b33-4e43-a75c-dc7448d194dd",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "notEquals",
+              "values": ["false"],
+              "variable": "redirectFlow"
+            }
+          ],
+          "$invalid": false,
+          "$connId": "con_13"
+        },
+        {
+          "stateId": "{{lastStateWithInput}}",
+          "typeOfStateId": "variable",
+          "$id": "d5c757c9-6d8d-4880-ab26-5c916d4c6b80",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["softBlipException"],
+              "variable": "redirectMessage@origin"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "bd4b4d65-1ff1-475a-9ad8-ea8e8b0f3d6a",
+          "typeOfStateId": "state",
+          "$connId": "con_18",
+          "$id": "0ba01c2d-6885-4298-a5c9-2c9ef1fb5500",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["softBlipMain"],
+              "variable": "originBot"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "0bb1bd30-301e-4f27-a287-94ac109dc5ce",
+          "conditions": [
+            { "source": "input", "comparison": "matches", "values": [".*"] }
+          ],
+          "$id": "aa35f100-6575-49e4-97f2-4a5e223e36cf",
+          "$connId": "con_23",
+          "$invalid": false,
+          "typeOfStateId": "state"
+        }
+      ],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [
+        {
+          "$id": "b76b88cb-8985-4672-bc35-d9599872b7fa",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "Process \"define if origem is evaluation\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run(input) {\t\n\ttry {\n\t\tlet nameOrigem = \"{{config.subBotEvaluation}}\"\n\t\tlet response = JSON.parse(input).origin\n\t\tif (response == nameOrigem) {\n\t\t\treturn true\n\t\t}\n\t\treturn false\n\n\t} catch (e) { \n\t\treturn false\n\t\t}\n\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "origemIsEvaluation",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        },
+        {
+          "$id": "9573e2f7-5b76-4b80-8d2e-60e816a02089",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"redirectFlow\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run(input) {\n\ttry {\n\t\tlet inputReturn = JSON.parse(input)\n\t\treturn {\n\t\t\t\"flow\": inputReturn.flow\n\t\t}\n\t} catch (e) {\n\t\treturn \"false\"\n\t}\n}\n\n",
+            "inputVariables": ["redirectMessage"],
+            "outputVariable": "redirectFlow",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "origemIsEvaluation"
+            }
+          ]
+        },
+        {
+          "$id": "c6e8ed0a-38e6-4d92-89ec-d8d7c57cd280",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"redirectMessage\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run(input) {\n\ttry {\n\t\tlet response = JSON.parse(input)\n\t\tif(response.origin){\n\t\t\treturn response\n\t\t}\t\t\n\t} catch (e) {\n\t\treturn false\n\t}\n}\n\n",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "origemIsEvaluation"
+            }
+          ]
+        },
+        {
+          "$id": "987957d4-8bdd-434b-8457-05922fe0f41e",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"start message\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Mensagem inicial",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            { "values": ["teste"], "source": "input", "comparison": "equals" }
+          ]
+        },
+        {
+          "$id": "40255ee0-f60e-455a-baa6-121e97b7fe9b",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "TEste",
+          "$invalid": false,
+          "settings": {
+            "variable": "TesteFinalizacao",
+            "value": "{{input.content}}"
+          },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "0bb1bd30-301e-4f27-a287-94ac109dc5ce",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [],
+      "id": "onboarding",
+      "root": true,
+      "$title": "Início",
+      "$position": { "top": "33px", "left": "383px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "fallback": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "95b10ba8-e351-4d16-9b10-ce14961cb1fd",
+                "type": "text/plain",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right"
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "bf99070f-9752-4bc2-8df4-c16e05486174",
+          "typeOfStateId": "state",
+          "$connId": "con_28",
+          "$id": "04231077-53a9-4d12-9fbd-467223c5cb75",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "903f33f0-c301-45e9-a403-5c532ef2fab1",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"previousStateId\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "previousStateId",
+            "value": "{{state.previous.id}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "442cb4fe-6050-46bc-b935-e7370ac495dd",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"lastBotOrigin\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "lastBotOrigin",
+            "value": "{{config.mainBot}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "bd583ce9-46c8-42ed-8e29-825e4619ee08",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"exception origen\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Excecoes origem",
+            "action": "{{state.previous.name}} | {{input.content}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "d40446b2-1ea2-4269-884e-0a2c56478f53",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"origemBlock\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "origemBlock",
+            "value": "{{state.previous.name}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "a5766485-8d40-4396-a5ab-e6420c5b7756",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"originBotTrack\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "originBotTrack",
+            "value": "{{config.mainBot}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "ceba8ad9-f34b-4f8d-9fce-63ee2b76d782",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"scapeBlock\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "scapeBlockMain",
+            "value": "{{config.scapeBlock}}"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": { "stateId": "onboarding", "$invalid": false },
+      "id": "fallback",
+      "$position": { "top": "0px", "left": "2208.33px" },
+      "$title": "Exceções",
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "bf99070f-9752-4bc2-8df4-c16e05486174": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "4de48631-c961-47b6-8779-1231b0a26a47",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [
+        {
+          "$id": "6db831bd-893a-4057-86a3-186bb91d8790",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"inputIntentName\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "inputIntentName",
+            "value": "{{input.intent.name}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "4078828d-f966-4582-a0b9-806db3efaaae",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "set redirectMessage",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    return {\n        origin: \"{{config.mainBot}}\",\n        destination: \"{{config.subBotException}}\",\n        userInput: input \n    }\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "902f65d2-2bde-4604-bee0-402279fc3777",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "bf99070f-9752-4bc2-8df4-c16e05486174",
+      "root": false,
+      "$title": "M.0.0.0 - Define redirect Message",
+      "$position": { "top": "105px", "left": "2213.33px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "902f65d2-2bde-4604-bee0-402279fc3777": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "f99db4f6-7e50-4a04-84d7-b61d5f141cc2",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [
+        {
+          "$id": "a7f1a152-b620-48d4-9fc0-f53fe447c7e5",
+          "$typeOfContent": "",
+          "type": "Redirect",
+          "$title": "Redirecionar a um serviço",
+          "$invalid": false,
+          "settings": {
+            "context": { "type": "text/plain", "value": "{{redirectMessage}}" },
+            "address": "{{redirectMessage@destination}}"
+          },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "onboarding",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#0747A6",
+          "label": "redirectToService",
+          "id": "blip-tag-ffd798db-fdf7-0dcf-3cbf-29d415624766",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "902f65d2-2bde-4604-bee0-402279fc3777",
+      "root": false,
+      "$title": "M.0.0.1 - redirect to service",
+      "$position": { "top": "245.333px", "left": "2215.67px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "bd4b4d65-1ff1-475a-9ad8-ea8e8b0f3d6a": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "ab7a0ba6-527b-4693-8b4c-5e5d545e5696",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "{{previousStateId}}",
+        "$invalid": false,
+        "typeOfStateId": "variable"
+      },
+      "isAiGenerated": false,
+      "$tags": [],
+      "id": "bd4b4d65-1ff1-475a-9ad8-ea8e8b0f3d6a",
+      "root": false,
+      "$title": "M.0.0.3 - return from Exceptions",
+      "$position": { "top": "538.333px", "left": "2216px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "0bb1bd30-301e-4f27-a287-94ac109dc5ce": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "3b3a9c67-4c32-4301-ab0a-69e437a2c449",
+                "type": "text/plain",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "7e4f8795-0cec-46ac-8761-32d58d157f6b",
+          "typeOfStateId": "state",
+          "$connId": "con_33",
+          "$id": "3344c6c6-df08-4aa1-b58a-5d10598eca72",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["blipchat"],
+              "variable": "contactSource"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "7e4f8795-0cec-46ac-8761-32d58d157f6b",
+          "$connId": "con_38",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["0mn.io"],
+              "variable": "contactSource"
+            }
+          ],
+          "$invalid": false,
+          "$id": "79a1c80d-2c9c-4773-91f3-0b7eab86f51b",
+          "typeOfStateId": "state"
+        },
+        {
+          "stateId": "7e4f8795-0cec-46ac-8761-32d58d157f6b",
+          "$connId": "con_43",
+          "$id": "62ac2e54-2744-4f9e-adb1-58325031a6d6",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["Messenger"],
+              "variable": "contactSource"
+            }
+          ],
+          "$invalid": false,
+          "typeOfStateId": "state"
+        },
+        {
+          "stateId": "7e4f8795-0cec-46ac-8761-32d58d157f6b",
+          "typeOfStateId": "state",
+          "$connId": "con_48",
+          "$id": "df12a410-4a66-4f3d-b53e-a5d22629f7f5",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["facebook"],
+              "variable": "contactSource"
+            }
+          ],
+          "$invalid": false
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "2f8f2a1b-4ee0-476e-908d-417b134e2641",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"contact source\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(contactIdentity) {\n\n    return getUserChannel(contactIdentity);\n}\n\nfunction getUserChannel(contactIdentity) {\n    const DEFAULT_CHANNEL = 'default';\n    const CHANNEL_INDEX = 1;\n    const CHANNEL_IDENTIFIERS = {\n        'wa.gw.msging.net': 'whatsapp',\n        '0mn.io': 'blipchat',\n        'take.io': 'takeSMS',\n        'messenger.gw.msging.net': 'facebook',\n        'instagram.gw.msging.net': 'instagram',\n        'abs.gw.msging.net': 'teams',\n        'businessmessages.gw.msging.net': 'gbm',\n        'skype.gw.msging.net': 'skype',\n        'telegram.gw.msging.net': 'telegram',\n        'workplace.gw.msging.net': 'workplace',\n        'mailgun.gw.msging.net': 'email',\n        'pagseguro.gw.msging.net': 'pagseguro'\n    };\n\n    let contactChannelId = contactIdentity.split('@')[CHANNEL_INDEX];\n\n    return CHANNEL_IDENTIFIERS[contactChannelId] || DEFAULT_CHANNEL;\n}",
+            "inputVariables": ["contact.identity"],
+            "outputVariable": "contactSource",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": [],
+          "continueOnError": false
+        },
+        {
+          "$id": "c1e8d3ee-73fa-4547-a87a-6cb23ca41f08",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"contact source\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Contact source",
+            "action": "{{contact.identity}} | {{contactSource}}"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "3de2a302-cc97-4115-aafa-0ef9cee9b141",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "RESET \"origemIsEvaluation\"",
+          "$invalid": false,
+          "settings": { "variable": "origemIsEvaluation", "value": "false" },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "09899ad5-06b7-4d34-a380-8227ae6984fa",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"starFlow\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Iniciou o fluxo",
+            "action": "{{contact.identity}} | {{config.botName}}"
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "userStartFlow"
+            }
+          ]
+        },
+        {
+          "$id": "643ccca0-93ff-464a-a1fb-01dafcbb6674",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"userStartFlow true\"",
+          "$invalid": false,
+          "settings": { "variable": "userStartFlow", "value": "true" },
+          "conditions": []
+        },
+        {
+          "$id": "c190a609-640b-414f-9895-24bd587a94a0",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"conversations started\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Conversas iniciadas",
+            "action": "{{contact.identity}} | {{config.botName}}"
+          },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "fallback",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "0bb1bd30-301e-4f27-a287-94ac109dc5ce",
+      "root": false,
+      "$title": "M.1.0.0 - define contact source",
+      "$position": { "top": "176px", "left": "383px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "isAiGenerated": false
+    },
+    "df9cd5dd-1921-480f-8051-bdc6c15b43ab": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "cd0b8d6f-cc30-477a-8051-51a4effe362c",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "327f0717-2494-44a3-a6ca-cf502af1d2c9",
+          "typeOfStateId": "state",
+          "$connId": "con_53",
+          "$id": "0d355f78-123b-4dfd-adf2-93144d3b47f2",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["true"],
+              "variable": "hasSessionActive"
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "stateId": "327f0717-2494-44a3-a6ca-cf502af1d2c9",
+          "typeOfStateId": "state",
+          "$connId": "con_58",
+          "$id": "a162be9d-ae12-47b8-9653-6fb16f544736",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "954ce516-c4cd-45da-b1a3-5ada352ed15c",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"greetingToUser\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run() {\n    let date = new Date();\n    let hour = date.getHours();\n    let greeting;\n\n    if (hour > 00 && hour <= 11) {\n        greeting = \" bom dia\";\n\n    } else if (hour >= 12 && hour <= 18) {\n        greeting = \" boa tarde\";\n    } else {\n        greeting = \" boa noite\";\n    }\n\n    return greeting;\n}",
+            "inputVariables": [],
+            "outputVariable": "greetingToUser",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": { "stateId": "fallback", "$invalid": false },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "df9cd5dd-1921-480f-8051-bdc6c15b43ab",
+      "root": false,
+      "$title": "M.1.0.2 - define greetings",
+      "$position": { "top": "432px", "left": "664px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "6968587d-3df3-477f-bbd4-895b6d5cc37f": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "be09fe58-824e-4248-9918-e55bcbac7d34",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "b4db1aa9-73fc-49af-b5fa-5f60baa87233",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"nameUserFormated\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    input = input.toLocaleLowerCase()\n    input = input.trim()   \n\n    input = input.split(\" \")\n    let name = \"\"\n    for (let i = 0; i < input.length; i++) {\n        if (input[i] != \"\") {\n            let result = input[i]\n            if (result != \"da\" && result != \"de\" && result != \"das\" && result != \"do\" && result != \"dos\") {\n                result = result[0].toUpperCase() + result.substring(1)\n            }\n            if (i < input.length - 1) {\n                name += result + \" \"\n            } else {\n                name += result\n            }\n\n        }\n    }\n\n    return { \"nameEncoded\": unescape(encodeURIComponent(name)), \"name\": name }\n\n}\n\nfunction removeAccents(name) {\n    const arrayAcents =  ['á', 'é', 'ã', 'ê', 'í', 'ó', 'ú', 'à']\n    const arrayNoAcents = ['a', 'e', 'a', 'e', 'i', 'o', 'u', 'a']\n    for (let i = 0; i < arrayAcents.length; i++) {\n        if (name.endsWith(arrayAcents[i])) {\n            name = name.substring(0, name.length - 1) + arrayNoAcents[i]\n        }\n    }\n    return name\n}",
+            "inputVariables": ["contact.name"],
+            "outputVariable": "nameUserFormated",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        },
+        {
+          "$id": "5eec377b-3453-4f7a-8094-9b8e76d70cc5",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "SET \"nameUserFormated\"",
+          "$invalid": false,
+          "settings": { "extras": {}, "name": "{{nameUserFormated@name}}" },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "df9cd5dd-1921-480f-8051-bdc6c15b43ab",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#1EA1FF",
+          "label": "defineContact",
+          "id": "blip-tag-a6703b5d-d1d7-b8dc-8329-3be4f99de515",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "6968587d-3df3-477f-bbd4-895b6d5cc37f",
+      "root": false,
+      "$title": "M.1.0.4.5 - format nameUser",
+      "$position": { "top": "660px", "left": "1553px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "7e4f8795-0cec-46ac-8761-32d58d157f6b": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "b10c269f-e721-4926-8475-139a64a6e537",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_63",
+          "$id": "fe819c0a-b435-4a1b-89d9-b75cd49d71f6",
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "values": ["true"],
+              "variable": "contactAlreadyUpdated"
+            }
+          ],
+          "$invalid": false,
+          "stateId": "df9cd5dd-1921-480f-8051-bdc6c15b43ab"
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_68",
+          "$id": "89bcfadb-e43d-4342-89b6-2465ca4a7356",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false,
+          "stateId": "db9664f5-e56a-4476-9060-4a3f3ed85787"
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "82da41c1-f0dd-499a-ba68-44db8086cb33",
+          "$typeOfContent": "",
+          "type": "ProcessHttp",
+          "$title": "GET \"variable contactAlreadyUpdated\"",
+          "$invalid": false,
+          "settings": {
+            "headers": {
+              "Content-Type": "application/json",
+              "Authorization": "{{config.authRouter}}"
+            },
+            "method": "POST",
+            "body": "{\n    \"id\": \"{{$guid}}\",\n    \"to\": \"postmaster@msging.net\",\n    \"method\": \"get\",\n    \"uri\": \"/contexts/{{contact.identity}}/updatedContactFace\"\n}",
+            "uri": "{{config.urlBlipCommands}}",
+            "responseStatusVariable": "statusContact",
+            "responseBodyVariable": "responseContact"
+          },
+          "conditions": []
+        },
+        {
+          "$id": "f95bc5e6-bc19-40bf-8c7d-633f806f3f19",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"contactAlreadyUpdated\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run(responseContact) {\n    try {\n        let response = JSON.parse(responseContact);\n        if (response.status == 'failure'){\n            return false\n        }\n        if (response.resource == \"true\") {\n            return true\n        }\n    } catch (e) {\n        return false\n    }\n}",
+            "inputVariables": ["responseContact"],
+            "outputVariable": "contactAlreadyUpdated",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": [],
+          "continueOnError": false
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "b51616d9-993a-41e1-a438-9f780c589934",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"Erro API responseContact\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Erro API",
+            "action": "responseContact:{{responseContact}}"
+          },
+          "conditions": [
+            {
+              "values": ["200"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "statusContact"
+            }
+          ]
+        },
+        {
+          "$id": "7db81a8c-d5ae-46e4-b65f-2e62643b0482",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"contact is up to date?\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Contato esta atualizado bot main",
+            "action": "Sim"
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "equals",
+              "variable": "contactAlreadyUpdated"
+            }
+          ]
+        },
+        {
+          "$id": "006fb1ff-de31-46b5-a61d-2f2d273ac5f5",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"contact is up to date?\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Contato esta atualizado bot main",
+            "action": "Não"
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "contactAlreadyUpdated"
+            }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "fallback",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "$tags": [
+        {
+          "background": "#7762E3",
+          "label": "ProcessHttp",
+          "id": "blip-tag-a1c09f1f-bf28-ae37-c9d5-2077ed70e89c",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "7e4f8795-0cec-46ac-8761-32d58d157f6b",
+      "root": false,
+      "$title": "M.1.0.1 -  validate if contact is up to date",
+      "$position": { "top": "323px", "left": "386px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true
+    },
+    "db9664f5-e56a-4476-9060-4a3f3ed85787": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "ad90ef18-0893-4162-bf74-0db5104c3aa1",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "bc83b675-d73e-478d-b3ee-a1829896a67f",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "bc83b675-d73e-478d-b3ee-a1829896a67f",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "action": {
+            "$id": "87cee1df-5f65-4bc3-bf32-65fd78f9ea15",
+            "$typeOfContent": "document-select",
+            "type": "SendMessage",
+            "settings": {
+              "id": "40c1eb2a-40d2-4160-a3f0-d717ab6a1a61",
+              "type": "application/vnd.lime.collection+json",
+              "content": {
+                "itemType": "application/vnd.lime.document-select+json",
+                "items": [
+                  {
+                    "header": {
+                      "type": "application/vnd.lime.media-link+json",
+                      "value": {
+                        "title": "Coletamos alguns dados para responder ao que você busca.",
+                        "text": "Consulte nossa política de privacidade.",
+                        "type": "image/jpeg",
+                        "uri": "https://blipmediastore.blip.ai/public-medias/Media_914d1e33-69de-44f2-98a0-55eb3efe5eb2",
+                        "aspectRatio": "2:1"
+                      }
+                    },
+                    "options": [
+                      {
+                        "label": {
+                          "type": "text/plain",
+                          "value": "Tudo bem 🤝"
+                        },
+                        "value": null
+                      },
+                      {
+                        "label": {
+                          "type": "text/plain",
+                          "value": "Recusar 👎"
+                        },
+                        "value": null
+                      },
+                      {
+                        "label": {
+                          "type": "application/vnd.lime.web-link+json",
+                          "value": {
+                            "text": "Ver a política 🔐",
+                            "uri": "https://nmultifibra.com.br/terms-of-service",
+                            "target": "blank",
+                            "title": "",
+                            "previewUri": "https://nmultifibra.com.br/og-image.png"
+                          }
+                        },
+                        "value": null
+                      }
+                    ],
+                    "id": 0,
+                    "editing": false
+                  }
+                ]
+              },
+              "metadata": {}
+            },
+            "$cardContent": {
+              "document": {
+                "id": "40c1eb2a-40d2-4160-a3f0-d717ab6a1a61",
+                "type": "application/vnd.lime.collection+json",
+                "content": {
+                  "itemType": "application/vnd.lime.document-select+json",
+                  "items": [
+                    {
+                      "header": {
+                        "type": "application/vnd.lime.media-link+json",
+                        "value": {
+                          "title": "Coletamos alguns dados para responder ao que você busca.",
+                          "text": "Consulte nossa política de privacidade.",
+                          "type": "image/jpeg",
+                          "uri": "https://blipmediastore.blip.ai/public-medias/Media_914d1e33-69de-44f2-98a0-55eb3efe5eb2",
+                          "aspectRatio": "2:1"
+                        }
+                      },
+                      "options": [
+                        {
+                          "label": {
+                            "type": "text/plain",
+                            "value": "Tudo bem 🤝"
+                          },
+                          "value": null
+                        },
+                        {
+                          "label": {
+                            "type": "text/plain",
+                            "value": "Recusar 👎"
+                          },
+                          "value": null
+                        },
+                        {
+                          "label": {
+                            "type": "application/vnd.lime.web-link+json",
+                            "value": {
+                              "text": "Ver a política 🔐",
+                              "uri": "https://nmultifibra.com.br/terms-of-service",
+                              "target": "blank",
+                              "title": "",
+                              "previewUri": "https://nmultifibra.com.br/og-image.png"
+                            }
+                          },
+                          "value": null
+                        }
+                      ],
+                      "id": 0,
+                      "editing": false
+                    }
+                  ]
+                }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "4f06d933-0b84-4f5e-b4e0-0bae8b0bf14b",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false,
+            "expiration": "0:5"
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "2d260ec2-6d34-4fd1-ae38-bc34567c30d4",
+          "typeOfStateId": "state",
+          "$connId": "con_73",
+          "$id": "ad2b86b4-d82d-4db9-a4c7-de6bba7dc704",
+          "conditions": [
+            { "source": "input", "comparison": "notExists", "values": [] }
+          ],
+          "$invalid": false
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_78",
+          "$id": "86a6cad3-6a96-4b91-86f6-54d67e8ede82",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "equals",
+              "values": [
+                "Tudo bem 🤝",
+                "Ok",
+                "Sim",
+                "tudo bem",
+                "Tá certo",
+                "blz",
+                "certo",
+                "pode",
+                "tá ok"
+              ]
+            }
+          ],
+          "$invalid": false,
+          "stateId": "6ddb45dd-922b-456e-b73d-fd23f8f0962c"
+        },
+        {
+          "stateId": "4f089d51-2143-4050-a035-8a3078b50c78",
+          "typeOfStateId": "state",
+          "$connId": "con_83",
+          "$id": "bc9fe1e7-5287-4a3e-add7-b70a870a644d",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "contains",
+              "values": [
+                "Recusar 👎",
+                "Não concondo",
+                "Não quero",
+                "saia",
+                "não continue",
+                "encerre",
+                "finalize",
+                "finalizar"
+              ]
+            }
+          ],
+          "$invalid": false
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_88",
+          "$id": "80eaa550-ec8b-4550-9a87-dec61260d516",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false,
+          "stateId": "c2a5976a-740e-45be-819c-839173b41a8b"
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "94684d10-bc03-4943-839b-6fa56dde082c",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"track exhibition\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Menu optint exibicao",
+            "action": "exibicao"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "40704715-b8e5-4756-80d5-877c57c114a1",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "SET \"opt-in true in the contact\"",
+          "$invalid": false,
+          "settings": { "extras": { "hasOptinFace": "true" } },
+          "conditions": [
+            {
+              "values": ["Tudo bem 🤝"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "aa543a0c-8b2e-48f7-83d1-d0343c8324f4",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Resposta de optin",
+            "action": "Aceitou {{contact.identity}}"
+          },
+          "conditions": [
+            {
+              "values": ["Tudo bem 🤝"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "ff87b4bb-da68-4384-b1bf-3c8a6cf9f91c",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Resposta de optin",
+            "action": "Recusou - {{contact.identity}}"
+          },
+          "conditions": [
+            {
+              "values": ["Recusar 👎"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "0452ac69-0676-4222-b02e-2c9a1c166ce1",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input unexpected in opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Erro digitacao na resposta de optin",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            {
+              "values": ["Recusar 👎", "Tudo bem 🤝"],
+              "source": "input",
+              "comparison": "notEquals"
+            },
+            { "values": [], "source": "input", "comparison": "exists" }
+          ]
+        },
+        {
+          "$id": "82eb6b50-0ab4-4657-a7f2-e3e0d1c563b1",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"dropout\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Abandono",
+            "action": "{{contact.identity}} | {{state.name}} | {{config.botName}}"
+          },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "notExists" }
+          ]
+        }
+      ],
+      "$inputSuggestions": ["Tudo bem 🤝", "Recusar 👎"],
+      "$defaultOutput": {
+        "$invalid": false,
+        "typeOfStateId": "state",
+        "stateId": "fallback"
+      },
+      "$tags": [
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#1EA1FF",
+          "label": "defineContact",
+          "id": "blip-tag-a6703b5d-d1d7-b8dc-8329-3be4f99de515",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "db9664f5-e56a-4476-9060-4a3f3ed85787",
+      "root": false,
+      "$title": "M.1.0.3 - show message opt-in",
+      "$position": { "top": "277px", "left": "663px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true
+    },
+    "6ddb45dd-922b-456e-b73d-fd23f8f0962c": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "6f79a43c-4f8c-4859-80b5-9de1bdf933f2",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "65ce33c7-ac8e-4f47-be65-5f3f1011f09b",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "65ce33c7-ac8e-4f47-be65-5f3f1011f09b",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "action": {
+            "$id": "864243e6-5a1f-4156-ac53-e2d0879b219f",
+            "$typeOfContent": "text",
+            "type": "SendMessage",
+            "settings": {
+              "id": "e5a72291-929e-410c-bcdb-0c50d897b1e6",
+              "type": "text/plain",
+              "content": "Por favor, qual é seu primeiro nome?\n",
+              "metadata": {}
+            },
+            "$cardContent": {
+              "document": {
+                "id": "e5a72291-929e-410c-bcdb-0c50d897b1e6",
+                "type": "text/plain",
+                "content": "Por favor, qual é seu primeiro nome?\n"
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "e70a4eae-1e81-4f9c-9e14-27e7234bbca4",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "name"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false,
+            "variable": "name",
+            "expiration": "0:5"
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "2d260ec2-6d34-4fd1-ae38-bc34567c30d4",
+          "typeOfStateId": "state",
+          "$connId": "con_93",
+          "$id": "d2314641-0d6f-4e48-b7a1-5121332a5260",
+          "conditions": [
+            { "source": "input", "comparison": "notExists", "values": [] }
+          ],
+          "$invalid": false
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_98",
+          "$id": "4dba3c3d-6018-4d0c-8dae-1c05773b73c2",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false,
+          "stateId": "053e3c63-231d-4885-b948-835a9bbdad74"
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "c6da462b-9382-4077-9744-d5ebaff3617d",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"track exhibition\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Obter primeiro nome exibicao",
+            "action": "exibicao"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "dc95f6c8-7130-4c4f-b590-2d3a552f8bce",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"input name user\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Nome informado pelo usuario",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "exists" }
+          ]
+        },
+        {
+          "$id": "01ef9770-32ba-4007-adeb-b7fa450aeb5c",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"dropout\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Abandono",
+            "action": "{{contact.identity}} | {{state.name}} | {{config.botName}}"
+          },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "notExists" }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": { "stateId": "fallback", "$invalid": false },
+      "$tags": [
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "6ddb45dd-922b-456e-b73d-fd23f8f0962c",
+      "root": false,
+      "$title": "M.1.0.4 - get user name",
+      "$position": { "top": "671px", "left": "382px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true
+    },
+    "c2a5976a-740e-45be-819c-839173b41a8b": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "3bb70258-928a-4edf-8c7e-472231bb159b",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "155a34c2-e71a-4a99-96c9-36da14bacb9f",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "155a34c2-e71a-4a99-96c9-36da14bacb9f",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "action": {
+            "$id": "c1cf68d8-355b-4ac3-994b-3cce2dfa2e1e",
+            "$typeOfContent": "select-immediate",
+            "type": "SendMessage",
+            "settings": {
+              "id": "19001e14-d697-4f86-aff9-6c28cab1a796",
+              "type": "application/vnd.lime.select+json",
+              "content": {
+                "text": "A fim de garantir a proteção e segurança dos seus dados, só é possível prosseguir com o atendimento se você concordar com nossos termos.",
+                "scope": "immediate",
+                "options": [
+                  {
+                    "text": "Ok, concordo 👍",
+                    "previewText": "Ok, concordo 👍",
+                    "value": null,
+                    "index": 0,
+                    "type": null
+                  },
+                  {
+                    "text": "Finalize 👋",
+                    "previewText": "Finalize 👋",
+                    "value": null,
+                    "index": 1,
+                    "type": null
+                  }
+                ],
+                "quikReply": false
+              },
+              "metadata": {}
+            },
+            "$cardContent": {
+              "document": {
+                "id": "19001e14-d697-4f86-aff9-6c28cab1a796",
+                "type": "application/vnd.lime.select+json",
+                "content": {
+                  "text": "A fim de garantir a proteção e segurança dos seus dados, só é possível prosseguir com o atendimento se você concordar com nossos termos.",
+                  "scope": "immediate",
+                  "options": [
+                    {
+                      "text": "Ok, concordo 👍",
+                      "previewText": "Ok, concordo 👍",
+                      "value": null,
+                      "index": 0,
+                      "type": null
+                    },
+                    {
+                      "text": "Finalize 👋",
+                      "previewText": "Finalize 👋",
+                      "value": null,
+                      "index": 1,
+                      "type": null
+                    }
+                  ],
+                  "quikReply": false
+                }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "6ab75111-9d6a-48fd-bf79-2c6a302d7232",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false,
+            "expiration": "0:5"
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "2d260ec2-6d34-4fd1-ae38-bc34567c30d4",
+          "typeOfStateId": "state",
+          "$connId": "con_103",
+          "$id": "2ddda2e9-6001-4d72-a53c-5e6c5ddfde69",
+          "conditions": [
+            { "source": "input", "comparison": "notExists", "values": [] }
+          ],
+          "$invalid": false
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_108",
+          "$id": "97c0a3f1-55c3-42fe-a9a2-3dee8cafc824",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "equals",
+              "values": [
+                "Ok",
+                "Sim",
+                "Concordo",
+                "Aceitar",
+                "aceito",
+                "tudo bem",
+                "vamos lá",
+                "blz",
+                "tá ok",
+                "pode",
+                "Ok, concordo 👍"
+              ]
+            }
+          ],
+          "$invalid": false,
+          "stateId": "6ddb45dd-922b-456e-b73d-fd23f8f0962c"
+        },
+        {
+          "typeOfStateId": "state",
+          "$connId": "con_113",
+          "$id": "cc4b614a-3f89-4353-a9de-4ea84c8ed851",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] }
+          ],
+          "$invalid": false,
+          "stateId": "4f089d51-2143-4050-a035-8a3078b50c78"
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "e638c371-6197-44d0-9a4d-85be2bcf5095",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"track exhibition\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Optint refused exibicao",
+            "action": "exibicao"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "6fc8125b-c133-4f06-adb5-e9df26b8bbd4",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "Definir contato",
+          "$invalid": false,
+          "settings": { "extras": { "hasOptinFace": "true" } },
+          "conditions": [
+            {
+              "values": ["Ok, concordo 👍"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "92217de9-82cd-4dfb-a7b2-9c276f78bded",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Resposta de optin apos primeira mensagem",
+            "action": "Aceitou - {{contact.identity}}"
+          },
+          "conditions": [
+            {
+              "values": ["Ok, concordo 👍"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "d003614f-ff73-4e27-b310-456787156c8e",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Resposta de optin apos primeira mensagem",
+            "action": "Negou - {{contact.identity}}"
+          },
+          "conditions": [
+            {
+              "values": ["Finalize 👋"],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "9a565c36-9ffb-46ad-bcd2-7398debd355a",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control input unexpected in opt-in\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Erro digitacao apos primeira mensage de optin",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            {
+              "values": ["Ok, concordo 👍", "Finalize 👋"],
+              "source": "input",
+              "comparison": "notEquals"
+            }
+          ]
+        },
+        {
+          "$id": "606fb633-a6dd-4918-9b82-878a7aacd929",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"dropout\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Abandono",
+            "action": "{{contact.identity}} | {{state.name}} | {{config.botName}}"
+          },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "notExists" }
+          ]
+        }
+      ],
+      "$inputSuggestions": ["Ok, concordo 👍", "Finalize 👋"],
+      "$defaultOutput": {
+        "$invalid": false,
+        "typeOfStateId": "state",
+        "stateId": "fallback"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#1EA1FF",
+          "label": "defineContact",
+          "id": "blip-tag-a6703b5d-d1d7-b8dc-8329-3be4f99de515",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "c2a5976a-740e-45be-819c-839173b41a8b",
+      "root": false,
+      "$title": "M.1.0.3.1 - refused opt-in",
+      "$position": { "top": "288.889px", "left": "896.222px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true
+    },
+    "4f089d51-2143-4050-a035-8a3078b50c78": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "96eaa90b-a266-431f-8a4b-329514299179",
+            "$typeOfContent": "text",
+            "type": "SendMessage",
+            "settings": {
+              "id": "238f1ffc-2453-4aad-b756-ff6bd13e9951",
+              "type": "text/plain",
+              "content": "{{Foi um prazer falar com você {{contact.name}}! Até mais! 🤗|Agradecemos o seu contato {{contact.name}}, até uma próxima! 👋}}",
+              "metadata": { "#message.spinText": "true" }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "238f1ffc-2453-4aad-b756-ff6bd13e9951",
+                "type": "text/plain",
+                "content": "{{Foi um prazer falar com você {{contact.name}}! Até mais! 🤗|Agradecemos o seu contato {{contact.name}}, até uma próxima! 👋}}"
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "action": {
+            "$id": "0d54b6ef-cd2a-4efd-ae17-c68694a99aa8",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "9fb9fe43-ce9b-4059-8a95-2559e2e50b54",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "9fb9fe43-ce9b-4059-8a95-2559e2e50b54",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "b55bd478-e403-43c1-bc77-009363bf6bc3",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [
+        {
+          "$id": "82823163-939f-4650-833e-ca1acb58f033",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"originBot\"",
+          "$invalid": false,
+          "settings": { "variable": "originBot", "value": "false" },
+          "conditions": []
+        },
+        {
+          "$id": "e18fc386-d8a0-48aa-982b-0da22bb0966c",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "reset redirectMessage",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    return {\n        origin: \"false\",\n        destination: \"false\",\n        userInput: \"false\"\n    }\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        },
+        {
+          "$id": "83f19dd9-be68-4c22-9713-f1576681f168",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \" reset redirectFlow\"",
+          "$invalid": false,
+          "settings": { "variable": "redirectFlow", "value": "false" },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "$invalid": false,
+        "typeOfStateId": "state",
+        "stateId": "dfee1991-c837-4384-b5a0-ca391e9e1154"
+      },
+      "$tags": [
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "4f089d51-2143-4050-a035-8a3078b50c78",
+      "root": false,
+      "$title": "M.0.0.4 - finish and return to start",
+      "$position": { "top": "650px", "left": "2219px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true
+    },
+    "23bf6906-b3b3-45ab-839d-3b25eda701a8": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "7b3e96cb-6ea9-4cb2-99f9-847e8658e144",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "nameUser"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false,
+            "variable": "nameUser"
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "b20dd27b-487d-4d97-b14c-8bfb20add590",
+          "$typeOfContent": "",
+          "type": "ProcessHttp",
+          "$title": "PROCESS \"recognize user name\"",
+          "$invalid": false,
+          "settings": {
+            "headers": {},
+            "method": "GET",
+            "uri": "{{config.urlApiCheckName}}{{name}}",
+            "responseStatusVariable": "statusRecognizeName",
+            "responseBodyVariable": "respopnseRecognizeName"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "d8113314-1ccd-425b-8198-a2d02ce9c4be",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"Erro API respopnseRecognizeName\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Erro API",
+            "action": "respopnseRecognizeName:{{respopnseRecognizeName}}"
+          },
+          "conditions": [
+            {
+              "values": ["200"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "statusRecognizeName"
+            }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "$invalid": false,
+        "typeOfStateId": "state",
+        "stateId": "732562ea-65b7-4828-9621-af7f6340bf1c"
+      },
+      "$tags": [
+        {
+          "background": "#7762E3",
+          "label": "ProcessHttp",
+          "id": "blip-tag-a1c09f1f-bf28-ae37-c9d5-2077ed70e89c",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "23bf6906-b3b3-45ab-839d-3b25eda701a8",
+      "root": false,
+      "$title": "M.1.0.4.2 - call API recognize user name",
+      "$position": { "top": "665px", "left": "915px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false,
+      "invalidOutputs": true,
+      "isAiGenerated": false
+    },
+    "053e3c63-231d-4885-b948-835a9bbdad74": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "694a0beb-efbb-4c33-8373-c1d56f9727ec",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "c1a34387-fed1-4883-8ba9-245ba86237c6",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"clear nameUser\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(nameUser) {\n    const textsToRemove = [\n        \"Meu nome é\", \"Me chamo\", \"O meu nome é\", \"Eu me chamo\",\n        \"meu nome é\", \"me chamo\", \"o meu nome é\", \"eu me chamo\",\n        \"Pode me chamar de\", \"pode me chamar de\", \"Não\", \"Nao\", \"Sim\"\n    ];\n\n    textsToRemove.forEach(text => {\n        const regex = new RegExp(text, 'gi');\n        nameUser = nameUser.replace(regex, '');\n    });\n\n    nameUser = removeSymbol(nameUser)\n    return nameUser.trim();\n}\n\n\nfunction removeSymbol(texto) {\n    return texto.replace(/[^a-zA-Z-À-ÿ]/g, '');\n}",
+            "inputVariables": ["name"],
+            "outputVariable": "name",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "23bf6906-b3b3-45ab-839d-3b25eda701a8",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "053e3c63-231d-4885-b948-835a9bbdad74",
+      "root": false,
+      "$title": "M.1.0.4.1 - clear unimportant text in name user",
+      "$position": { "top": "674px", "left": "680px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "732562ea-65b7-4828-9621-af7f6340bf1c": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "15ade4b8-fbcb-4456-a308-0e79ce664521",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "0d082f4f-29df-4428-96b1-f00d2d788b4b",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "PROCESS \"nameUserRecognized\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "\nfunction run(respopnseRecognizeName) {\n    try {\n        let response = JSON.parse(respopnseRecognizeName)\n        let score = response.score\n        if ((response.score == 1.0) && (response.namesFound[0] != \"Boa\" ) && (response.namesFound[0] != \"Bom\" ) && (response.namesFound[0] != \"Ola\" ) && (response.namesFound[0] != \"Olá\" ) ) {\n            nameUser = response.namesFound[0]\n        }\n        return {nameUser, score}\n    } catch (e) {\n        return false\n    }\n}",
+            "inputVariables": ["respopnseRecognizeName"],
+            "outputVariable": "nameUserRecognized",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        },
+        {
+          "$id": "fc270197-7fd2-453b-b50d-67ff35dac6df",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \" name\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "name",
+            "value": "{{nameUserRecognized@nameUser}}"
+          },
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "variable": "nameUserRecognized@score",
+              "values": ["1.0"]
+            }
+          ]
+        },
+        {
+          "$id": "8b72e8c2-b442-457b-bcca-c1dd20a71449",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"name default\"",
+          "$invalid": false,
+          "settings": { "variable": "nameDefault", "value": "visitante" },
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "nameUserRecognized@score",
+              "values": ["1.0"]
+            }
+          ]
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "d90a96b1-a8a5-454d-a053-a01e0bfd8bf3",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"input name invalid\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Nome informado pelo usuario nao reconhecido pela API",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            {
+              "values": ["1.0"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "nameUserRecognized@score"
+            }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "75482aee-ee88-4a46-8924-c4890188fc0f",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "732562ea-65b7-4828-9621-af7f6340bf1c",
+      "root": false,
+      "$title": "M.1.0.4.3 - define name user",
+      "$position": { "top": "665.778px", "left": "1126.11px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "6a7c6845-f06b-4f81-afa5-fbc27b1d0056": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "01c29372-05f5-4fca-ba9b-9c9878d6032c",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "255939c9-5b81-40cd-a73a-3fe8d1f548bb",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"redirectMessage\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    return {\n        origin: \"{{config.mainBot}}\",\n        destination: \"{{config.subBotLeads}}\",\n        userInput: input \n    }\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "902f65d2-2bde-4604-bee0-402279fc3777",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "6a7c6845-f06b-4f81-afa5-fbc27b1d0056",
+      "root": false,
+      "$title": "M.1.0.5.1 - redefine redirectMessage to subBotLead",
+      "$position": { "top": "921px", "left": "678px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "62a9e7ff-ea69-49b1-b827-7d51161590b6": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "e8ae04a7-d090-424a-9146-958b4df964b7",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "af20edae-ce2d-4a35-9c68-16a0e21e1347",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"idToReturnFlow\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "idToReturnFlow",
+            "value": "{{redirectMessage@flow}}"
+          },
+          "conditions": [
+            {
+              "values": ["false"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "redirectMessage"
+            }
+          ]
+        },
+        {
+          "$id": "b1a778db-1626-4342-9317-2cc72f28162e",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"idToReturnFlow with scapeBlock\"",
+          "$invalid": false,
+          "settings": {
+            "variable": "idToReturnFlow",
+            "value": "{{scapeBlockMain}}"
+          },
+          "conditions": [
+            {
+              "values": [],
+              "source": "context",
+              "comparison": "notExists",
+              "variable": "idToReturnFlow"
+            }
+          ]
+        },
+        {
+          "$id": "7b2fbfff-5183-4ca8-abfb-8f80f9c04515",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "teste",
+          "$invalid": false,
+          "settings": {
+            "variable": "testeRedirectMain",
+            "value": "{{redirectMessage}}"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "16a99f00-1981-4837-a41a-657e4a0e8813",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"reset redirectFlow\"",
+          "$invalid": false,
+          "settings": { "variable": "redirectFlow", "value": "false" },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "{{idToReturnFlow}}",
+        "$invalid": false,
+        "typeOfStateId": "variable"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "62a9e7ff-ea69-49b1-b827-7d51161590b6",
+      "root": false,
+      "$title": "M.0.0.2 - return to flow",
+      "$position": { "top": "388.333px", "left": "2218.33px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "327f0717-2494-44a3-a6ca-cf502af1d2c9": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "d3289f3a-5eb9-49a9-ad63-190fc6b0b22e",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "c017369f-0f60-489b-becc-13a002ca289f",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "c017369f-0f60-489b-becc-13a002ca289f",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false,
+          "$$hashKey": "object:1093"
+        },
+        {
+          "action": {
+            "$id": "4dce3d68-008b-4b55-9026-8a70b7f0fe1d",
+            "$typeOfContent": "raw-content",
+            "type": "SendRawMessage",
+            "settings": {
+              "metadata": {},
+              "type": "application/vnd.lime.select+json",
+              "rawContent": "{{messageWelcome}}"
+            }
+          },
+          "$invalid": false,
+          "$$hashKey": "object:1094"
+        },
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "8b7e4522-4681-4876-b4d2-255316d68c47",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false,
+            "expiration": "0:10"
+          },
+          "$invalid": false,
+          "$$hashKey": "object:1095"
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "2d260ec2-6d34-4fd1-ae38-bc34567c30d4",
+          "typeOfStateId": "state",
+          "$connId": "con_118",
+          "$id": "6a5456a8-7eb4-4c64-96a0-c98148e25739",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "notExists",
+              "values": [],
+              "$$hashKey": "object:1124"
+            }
+          ],
+          "$invalid": false,
+          "$$hashKey": "object:1103"
+        },
+        {
+          "stateId": "410638c0-91ee-4f32-ae3c-7458e49b0886",
+          "typeOfStateId": "state",
+          "$connId": "con_123",
+          "$id": "1ad12345-a5e2-4783-89ea-70844297a03f",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "equals",
+              "values": ["Acessar cadastro ☑️"],
+              "$$hashKey": "object:1138"
+            }
+          ],
+          "$invalid": false,
+          "$$hashKey": "object:1104"
+        },
+        {
+          "stateId": "6a7c6845-f06b-4f81-afa5-fbc27b1d0056",
+          "typeOfStateId": "state",
+          "$connId": "con_128",
+          "$id": "84886b13-95a0-40d0-94e8-b88b51549487",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "equals",
+              "values": ["Me cadastrar 💻"],
+              "$$hashKey": "object:1154"
+            }
+          ],
+          "$invalid": false,
+          "$$hashKey": "object:1105"
+        },
+        {
+          "stateId": "8bb9a845-204a-407e-9199-439fb1665b84",
+          "typeOfStateId": "state",
+          "$connId": "con_133",
+          "$id": "6f6987bc-d9d9-4cf1-b868-3cb3fc5bc1de",
+          "conditions": [
+            {
+              "source": "input",
+              "comparison": "equals",
+              "values": ["Com atendente 👨‍💻"],
+              "$$hashKey": "object:1168"
+            }
+          ],
+          "$invalid": false,
+          "$$hashKey": "object:1106"
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "f9685621-3ccc-41db-a970-c104c2844175",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"messageWelcome\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(nameUserFormated) {\n\n  let responseName = JSON.parse(nameUserFormated)\n\n  let greeting = \"{{greetingToUser}}\"\n\n  let contactHasOptin = \"{{controlViewWelcome}}\"\n\n  let msg = {\n    \"scope\": \"immediate\",\n    \"text\": `${responseName.name},${greeting}!\\n\\nAqui é o SoftBot!\\n\\nSou assistente virtual da Soft. 🤖\\n\\nPor aqui te ajudo com: cadastros, emissão de boletos e notas fiscais ou com um atendimento personalizado.\\n\\nAgora me diga, como quer continuar?`,\n    \"options\": [\n      {\n        \"text\": \"Acessar cadastro ☑️\"\n      },\n      {\n        \"text\": \"Me cadastrar 💻\"\n      },\n      {\n        \"text\": \"Com atendente 👨‍💻\"\n      }\n    ]\n  }\n  if (contactHasOptin) {\n    msg = {\n      \"scope\": \"immediate\",\n     \"text\": `${responseName.name},${greeting}!\\n\\nÉ muito legal falar com você novamente. \\n\\nPor aqui te ajudo com: cadastros, emissão de boletos e notas fiscais ou com um atendimento personalizado.\\n\\nAgora me diga, como quer prosseguir?`,\n      \"options\": [\n        {\n          \"text\": \"Acessar cadastro ☑️\"\n        },\n        {\n          \"text\": \"Me cadastrar 💻\"\n        },\n        {\n          \"text\": \"Com atendente 👨‍💻\"\n        }\n      ]\n    }\n  }\n  return msg\n}",
+            "inputVariables": ["nameUserFormated"],
+            "outputVariable": "messageWelcome",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        },
+        {
+          "$id": "5bbffc1b-77b0-4eb2-8fd6-9cb66d66267f",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control return flow\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Retorno validacao",
+            "action": "Novo usuario"
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "variable": "controlViewWelcome",
+              "comparison": "notEquals"
+            }
+          ]
+        },
+        {
+          "$id": "5f5a00bd-d67c-4ce7-8385-7bc1874c756f",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"control return flow\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Retorno validacao",
+            "action": "Retorno"
+          },
+          "conditions": [
+            {
+              "values": ["true"],
+              "source": "context",
+              "variable": "controlViewWelcome",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "2c6a4ec8-eabd-4463-87cc-13ab5446f5ac",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"track exhibition\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Menu principal exibicao",
+            "action": "exibicao"
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "03a2f7ed-0580-4a41-bfa1-fa79c7a56476",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"controlViewWelcome",
+          "$invalid": false,
+          "settings": { "variable": "controlViewWelcome", "value": "true" },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "exists" }
+          ]
+        },
+        {
+          "$id": "d924b6c8-6610-442d-9228-c190c95ecfbd",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "SET \"Desk Team\"",
+          "$invalid": false,
+          "settings": { "extras": { "Desk Team": "duvidas" } },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "exists" }
+          ]
+        },
+        {
+          "$id": "4f89e77f-a2e9-4253-ace0-c02ccfe5ddd0",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"input menu main\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Opcao escolhida menu principal",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            {
+              "values": [
+                "Acessar cadastro ☑️",
+                "Me cadastrar 💻",
+                "Com atendente 👨‍💻"
+              ],
+              "source": "input",
+              "comparison": "equals"
+            }
+          ]
+        },
+        {
+          "$id": "5b78cfff-f143-4d76-a12a-af2d67312905",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"unexpected input menu main\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Erro digitacao menu principal",
+            "action": "{{input.content}}"
+          },
+          "conditions": [
+            {
+              "values": ["Me cadastrar 💻"],
+              "source": "input",
+              "comparison": "notEquals"
+            },
+            {
+              "values": ["Acessar cadastro ☑️"],
+              "source": "input",
+              "comparison": "notEquals"
+            },
+            {
+              "values": ["Com atendente 👨‍💻"],
+              "source": "input",
+              "comparison": "notEquals"
+            },
+            { "values": [], "source": "input", "comparison": "exists" }
+          ]
+        },
+        {
+          "$id": "96aadebe-25d3-4aa9-8ec2-552052493de7",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "SET \"dropout\"",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Abandono",
+            "action": "{{contact.identity}} | {{state.name}} | {{config.botName}}"
+          },
+          "conditions": [
+            { "values": [], "source": "input", "comparison": "notExists" }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": { "stateId": "fallback", "$invalid": false },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#1EA1FF",
+          "label": "defineContact",
+          "id": "blip-tag-a6703b5d-d1d7-b8dc-8329-3be4f99de515",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "327f0717-2494-44a3-a6ca-cf502af1d2c9",
+      "root": false,
+      "$title": "M.1.0.5 - show message welcome",
+      "$position": { "top": "1120px", "left": "350px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "8bb9a845-204a-407e-9199-439fb1665b84": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "01c29372-05f5-4fca-ba9b-9c9878d6032c",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "255939c9-5b81-40cd-a73a-3fe8d1f548bb",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"redirectMessage\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    return {\n        origin: \"{{config.mainBot}}\",\n        destination: \"{{config.subBotAttendance}}\",\n        userInput: input \n    }\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "902f65d2-2bde-4604-bee0-402279fc3777",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "8bb9a845-204a-407e-9199-439fb1665b84",
+      "root": false,
+      "$title": "M.1.0.5.2 - redefine redirectMessage to subBotAtte",
+      "$position": { "top": "1116px", "left": "670px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "410638c0-91ee-4f32-ae3c-7458e49b0886": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "01c29372-05f5-4fca-ba9b-9c9878d6032c",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "255939c9-5b81-40cd-a73a-3fe8d1f548bb",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "SET \"redirectMessage\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n    return {\n        origin: \"{{config.mainBot}}\",\n        destination: \"{{config.subBotCustomers}}\",\n        userInput: input \n    }\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "redirectMessage",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "902f65d2-2bde-4604-bee0-402279fc3777",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF6F1E",
+          "label": "ExecuteScript",
+          "id": "blip-tag-19cb145b-f87b-c182-2eb6-91b68e581390",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "410638c0-91ee-4f32-ae3c-7458e49b0886",
+      "root": false,
+      "$title": "M.1.0.5.3 - redefine redirectMessage subBotCustome",
+      "$position": { "top": "1311px", "left": "674px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "75482aee-ee88-4a46-8924-c4890188fc0f": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "15ade4b8-fbcb-4456-a308-0e79ce664521",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [
+        {
+          "$id": "8e42639c-95f9-49e1-97c5-6bcc8fd32808",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "SET \"contact.name recognized\"",
+          "$invalid": false,
+          "settings": { "extras": {}, "name": "{{name}}" },
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "variable": "nameUserRecognized@score",
+              "values": ["1.0"]
+            }
+          ]
+        },
+        {
+          "$id": "b9b08dff-7fae-43d7-9bf0-79e3a4e422d0",
+          "$typeOfContent": "",
+          "type": "MergeContact",
+          "$title": "SET \"contact.name default\"",
+          "$invalid": false,
+          "settings": { "extras": {}, "name": "{{nameDefault}}" },
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "nameUserRecognized@score",
+              "values": ["1.0"]
+            }
+          ]
+        },
+        {
+          "$id": "302d12bd-b66a-47ff-ada3-d3dd6b7b856e",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "Set   \"contact updated\"",
+          "$invalid": false,
+          "settings": { "variable": "updatedContactFace", "value": "true" },
+          "conditions": [
+            {
+              "source": "context",
+              "comparison": "equals",
+              "variable": "nameUserRecognized@score",
+              "values": ["1.0"]
+            }
+          ]
+        }
+      ],
+      "$leavingCustomActions": [],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "6968587d-3df3-477f-bbd4-895b6d5cc37f",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#1EA1FF",
+          "label": "defineContact",
+          "id": "blip-tag-a6703b5d-d1d7-b8dc-8329-3be4f99de515",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "75482aee-ee88-4a46-8924-c4890188fc0f",
+      "root": false,
+      "$title": "M.1.0.4.4 - set name user in contact",
+      "$position": { "top": "659px", "left": "1338px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "2d260ec2-6d34-4fd1-ae38-bc34567c30d4": {
+      "$contentActions": [
+        {
+          "action": {
+            "$id": "63066c27-68c5-453e-bc76-08d0e4a40784",
+            "$typeOfContent": "chat-state",
+            "type": "SendMessage",
+            "settings": {
+              "id": "6afaa6ca-cded-4e4e-bb3f-b5e461b06d53",
+              "type": "application/vnd.lime.chatstate+json",
+              "content": { "state": "composing", "interval": 1000 }
+            },
+            "$cardContent": {
+              "document": {
+                "id": "6afaa6ca-cded-4e4e-bb3f-b5e461b06d53",
+                "type": "application/vnd.lime.chatstate+json",
+                "content": { "state": "composing", "interval": 1000 }
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "action": {
+            "$id": "2863af0e-c72b-4f2f-b14d-7d0528217f85",
+            "$typeOfContent": "text",
+            "type": "SendMessage",
+            "settings": {
+              "id": "87083863-af6b-4e94-b5ab-8edf3bcd1cd5",
+              "type": "text/plain",
+              "content": "Sempre que precisar pode me chamar, ok?\n\nAté logo! 🤗",
+              "metadata": {}
+            },
+            "$cardContent": {
+              "document": {
+                "id": "87083863-af6b-4e94-b5ab-8edf3bcd1cd5",
+                "type": "text/plain",
+                "content": "Sempre que precisar pode me chamar, ok?\n\nAté logo! 🤗"
+              },
+              "editable": true,
+              "deletable": true,
+              "position": "left"
+            }
+          },
+          "$invalid": false
+        },
+        {
+          "input": {
+            "bypass": true,
+            "$cardContent": {
+              "document": {
+                "id": "cbed7564-f914-425f-b286-94cf385496cf",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [],
+      "$enteringCustomActions": [],
+      "$leavingCustomActions": [
+        {
+          "$id": "c4d2ab21-9516-484e-b460-3ce3db371019",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"userStartFlow false to finish\"",
+          "$invalid": false,
+          "settings": { "variable": "userStartFlow", "value": "false" },
+          "conditions": []
+        },
+        {
+          "$id": "06f63dab-8925-4523-a670-ad5d7aa754f2",
+          "$typeOfContent": "",
+          "type": "TrackEvent",
+          "$title": "Registro de eventos",
+          "$invalid": false,
+          "settings": {
+            "extras": {},
+            "category": "Finalizou o fluxo",
+            "action": "{{contact.identity}} | {{config.botName}}"
+          },
+          "conditions": [
+            {
+              "values": ["false"],
+              "source": "context",
+              "comparison": "equals",
+              "variable": "userStartFlow"
+            }
+          ]
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "dfee1991-c837-4384-b5a0-ca391e9e1154",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        },
+        {
+          "background": "#21CC79",
+          "label": "TrackEvent",
+          "id": "blip-tag-0e0f55ec-191d-d452-6a5a-d9d5ae9ee61b",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "2d260ec2-6d34-4fd1-ae38-bc34567c30d4",
+      "root": false,
+      "$title": "M.1.0.3.2 - end contact",
+      "$position": { "top": "290.429px", "left": "1132px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    },
+    "dfee1991-c837-4384-b5a0-ca391e9e1154": {
+      "$contentActions": [
+        {
+          "input": {
+            "bypass": false,
+            "$cardContent": {
+              "document": {
+                "id": "426234cf-0a7b-4d36-8484-efb63d5543eb",
+                "type": "text/plain",
+                "textContent": "Entrada do usuário",
+                "content": "Entrada do usuário"
+              },
+              "editable": false,
+              "deletable": true,
+              "position": "right",
+              "editing": false
+            },
+            "$invalid": false
+          },
+          "$invalid": false
+        }
+      ],
+      "$conditionOutputs": [
+        {
+          "stateId": "0bb1bd30-301e-4f27-a287-94ac109dc5ce",
+          "typeOfStateId": "state",
+          "$connId": "con_138",
+          "$id": "2613b2d2-ad5f-49cb-88dc-3009a7123ff0",
+          "conditions": [
+            { "source": "input", "comparison": "exists", "values": [] },
+            {
+              "values": ["true"],
+              "source": "context",
+              "comparison": "notEquals",
+              "variable": "wordToContinue"
+            }
+          ],
+          "$invalid": false
+        }
+      ],
+      "$enteringCustomActions": [
+        {
+          "$id": "f78b58c4-0a66-4fc1-82c1-d4a1fcfb5953",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"reset redirectMessage\"",
+          "$invalid": false,
+          "settings": { "variable": "redirectMessage", "value": "false" },
+          "conditions": []
+        },
+        {
+          "$id": "614c58aa-f3dd-4112-baf3-9be2a13551f4",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"reset finishedForInactivity\"",
+          "$invalid": false,
+          "settings": { "variable": "finishedForInactivity", "value": "false" },
+          "conditions": []
+        },
+        {
+          "$id": "99f451ce-c408-4fef-ade1-6b7759758e5a",
+          "$typeOfContent": "",
+          "type": "SetVariable",
+          "$title": "SET \"reset redirectFlow\"",
+          "$invalid": false,
+          "settings": { "value": "false", "variable": "redirectFlow" },
+          "conditions": []
+        }
+      ],
+      "$leavingCustomActions": [
+        {
+          "$id": "99155029-bd5c-4c23-b570-4e80840b0d89",
+          "$typeOfContent": "",
+          "type": "ExecuteScript",
+          "$title": "Process \"define wordToContinue\"",
+          "$invalid": false,
+          "settings": {
+            "function": "run",
+            "source": "function run(input) {\n\ttry {\n\t\tlet response = input.toLowerCase()\n\n\t\tconst regex = /(\\u00a9|\\u00ae|[\\u2000-\\u3300]|\\ud83c[\\ud000-\\udfff]|\\ud83d[\\ud000-\\udfff]|\\ud83e[\\ud000-\\udfff])/g;\n        let resultRegex = response.replace(regex, \"\").replace(\" \", \"\");\n        let resultEr = resultRegex.length\n        if (resultEr == 0) {\n            return true\n        }\n\n\t\tlet arrResponses = [\"ok\", \"blz\", \"valeu\", \"tá bom\", \"ta bom\", \"tá certo\", \"tá certo\", \"pode deixar\", \"fechou\"]\n\t\tlet result = arrResponses.includes(response)\n\t\treturn result\n\n\t} catch (e) {\n\t\treturn false\n\t}\n}",
+            "inputVariables": ["input.content"],
+            "outputVariable": "wordToContinue",
+            "LocalTimeZoneEnabled": false
+          },
+          "conditions": []
+        }
+      ],
+      "$inputSuggestions": [],
+      "$defaultOutput": {
+        "stateId": "dfee1991-c837-4384-b5a0-ca391e9e1154",
+        "$invalid": false,
+        "typeOfStateId": "state"
+      },
+      "isAiGenerated": false,
+      "$tags": [
+        {
+          "background": "#FF4A1E",
+          "label": "SetVariable",
+          "id": "blip-tag-b05abc3c-0527-dbb2-7ec4-9d5406b8d851",
+          "canChangeBackground": false
+        }
+      ],
+      "id": "dfee1991-c837-4384-b5a0-ca391e9e1154",
+      "root": false,
+      "$title": "M.0.0.5 - await return user",
+      "$position": { "top": "787px", "left": "2220px" },
+      "$invalidContentActions": false,
+      "$invalidOutputs": false,
+      "$invalidCustomActions": false,
+      "$invalid": false
+    }
+  },
+  "globalActions": {
+    "$contentActions": [],
+    "$conditionOutputs": [],
+    "$enteringCustomActions": [
+      {
+        "$id": "b6a7042d-668a-4edc-984b-f23e753850d3",
+        "$typeOfContent": "",
+        "type": "SetVariable",
+        "$title": "SET \"lastStateWithInput\"",
+        "$invalid": false,
+        "settings": {
+          "variable": "lastStateWithInput",
+          "value": "{{state.id}}"
+        },
+        "conditions": [
+          {
+            "$$hashKey": "object:10503",
+            "values": ["início"],
+            "source": "context",
+            "comparison": "notEquals",
+            "variable": "state.name"
+          }
+        ]
+      },
+      {
+        "$id": "2a5bb9b7-24aa-4d2c-9cd3-a70758249b72",
+        "$typeOfContent": "",
+        "type": "ExecuteScript",
+        "$title": "SET \"greetingToUser\"",
+        "$invalid": false,
+        "settings": {
+          "function": "run",
+          "source": "\nfunction run() {\n\tlet date = new Date();\n\tlet hour = date.getHours();\n\tlet greeting;\n\n\tif (hour > 00 && hour <= 11) {\n\t\tgreeting = \" bom dia\";\n\n\t} else if (hour >= 12 && hour <= 18) {\n\t\tgreeting = \" boa tarde\";\n\t} else {\n\t\tgreeting = \" boa noite\";\n\t}\n\n\treturn greeting;\n}",
+          "inputVariables": [],
+          "outputVariable": "greetingToUser"
+        },
+        "conditions": []
+      },
+      {
+        "$id": "7453c45e-a651-48f7-ac2d-5277fa238a1b",
+        "$typeOfContent": "",
+        "type": "SetVariable",
+        "$title": "SET \"lastStateNameWithInput\"",
+        "$invalid": false,
+        "settings": {
+          "variable": "lastStateNameWithInput",
+          "value": "{{state.name}}"
+        },
+        "conditions": [
+          {
+            "$$hashKey": "object:840",
+            "values": ["Início"],
+            "source": "context",
+            "comparison": "notEquals",
+            "variable": "state.name"
+          }
+        ]
+      }
+    ],
+    "$leavingCustomActions": [],
+    "$inputSuggestions": [],
+    "$defaultOutput": { "stateId": "fallback", "$invalid": false },
+    "isAiGenerated": false,
+    "$tags": [],
+    "id": "global-actions",
+    "$invalidContentActions": false,
+    "$invalidOutputs": false,
+    "$invalidCustomActions": false,
+    "$invalid": false
+  }
+}

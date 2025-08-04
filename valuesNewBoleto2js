@@ -1,0 +1,392 @@
+//function run(responseLastBoletoPay, valueBoletoForProportional, periodPayments) {
+    let responsePerioPay = {
+        "initialPeriod": "2023-08-10",
+        "finalPeriod": "2023-09-09",
+        "goBackMonth": false
+    }//JSON.parse(periodPayments)
+    let periodInitialPayment = responsePerioPay.initialPeriod
+    let periodFinalPayment = responsePerioPay.finalPeriod
+
+    // parse response data old boleto
+    let responseBoleto =  {
+        "page": "1",
+        "total": "46",
+        "registros": [
+            {
+                "id_remessa": "0",
+                "gateway_link": "https://download.gerencianet.com.br/v1/315213_504000_BOXI2/315213-504000-XIENA9",
+                "nn_boleto": "590689387",
+                "boleto": "",
+                "data_inicial": "2023-07-10",
+                "data_final": "2023-08-09",
+                "id": "1761801",
+                "liberado": "S",
+                "filial_id": "1",
+                "status": "R",
+                "data_emissao": "2023-07-22",
+                "data_vencimento": "2023-08-10",
+                "valor": "99.90",
+                "obs": "de 10/07/2023 até 09/08/2023",
+                "valor_recebido": "99.90",
+                "valor_aberto": "0.00",
+                "id_cliente": "8615",
+                "pagamento_valor": "99.90",
+                "pagamento_data": "2023-08-08",
+                "id_carteira_cobranca": "15",
+                "credito_data": "2023-08-09",
+                "baixa_data": "2023-08-09 03:37:37",
+                "numero_parcela_recorrente": "46",
+                "documento": "3960394",
+                "id_saida": "3960394",
+                "tipo_recebimento": "Gateway",
+                "tipo_renegociacao": "",
+                "valor_cancelado": "0.00",
+                "data_cancelamento": "",
+                "id_mot_cancelamento": "",
+                "id_renegociacao": "",
+                "id_cobranca": "",
+                "previsao": "S",
+                "id_renegociacao_novo": "",
+                "libera_periodo": "N",
+                "impresso": "S",
+                "forma_recebimento": "R",
+                "arquivo_remessa_baixado": "",
+                "nparcela": "1",
+                "id_nota_gerada_opc4": "",
+                "status_cobranca": "",
+                "tipo_cobranca": "I",
+                "id_contrato_principal": "0",
+                "id_contrato_avulso": "",
+                "id_contrato": "13628",
+                "id_nota_gerada": "0",
+                "id_im_imovel": "",
+                "parcela_proporcional": "N",
+                "linha_digitavel": "36490.00092 00031.521305 00005.040001 9 00000000009990",
+                "duplicata": "",
+                "tipo_pagamento_cartao": "",
+                "id_sip": "",
+                "titulo_protestado": "N",
+                "desconto_condicional_valor": "0.00",
+                "gerencianet_token": "",
+                "validade_desconto_condicional": "0000-00-00",
+                "id_conta": "174",
+                "motivo_alteracao": "",
+                "id_remessa_alteracao": "",
+                "cancelamento_id_operador": "",
+                "baixa_id_operador": "0",
+                "titulo_importado": "N",
+                "origem_importacao": "",
+                "ultima_atualizacao": "2023-08-09 23:15:13",
+                "aguardando_confirmacao_pagamento": "N",
+                "parcelado_cartao": "N",
+                "pix_txid": "",
+                "id_nota_gerada_opc2": "",
+                "id_nota_gerada_opc3": "",
+                "recebido_via_pix": "N"
+            },
+            {
+                "id_remessa": "0",
+                "gateway_link": "https://download.gerencianet.com.br/v1/315213_478837_ENANAE1/315213-478837-CORPA1",
+                "nn_boleto": "579070450",
+                "boleto": "",
+                "data_inicial": "2023-06-10",
+                "data_final": "2023-07-09",
+                "id": "1721034",
+                "liberado": "S",
+                "filial_id": "1",
+                "status": "R",
+                "data_emissao": "2023-06-19",
+                "data_vencimento": "2023-07-10",
+                "valor": "99.90",
+                "obs": "de 10/06/2023 até 09/07/2023",
+                "valor_recebido": "99.90",
+                "valor_aberto": "0.00",
+                "id_cliente": "8615",
+                "pagamento_valor": "99.90",
+                "pagamento_data": "2023-07-07",
+                "id_carteira_cobranca": "15",
+                "credito_data": "2023-07-08",
+                "baixa_data": "2023-07-08 03:43:48",
+                "numero_parcela_recorrente": "45",
+                "documento": "3743568",
+                "id_saida": "3743568",
+                "tipo_recebimento": "Gateway",
+                "tipo_renegociacao": "",
+                "valor_cancelado": "0.00",
+                "data_cancelamento": "",
+                "id_mot_cancelamento": "",
+                "id_renegociacao": "",
+                "id_cobranca": "",
+                "previsao": "S",
+                "id_renegociacao_novo": "",
+                "libera_periodo": "N",
+                "impresso": "S",
+                "forma_recebimento": "R",
+                "arquivo_remessa_baixado": "",
+                "nparcela": "1",
+                "id_nota_gerada_opc4": "",
+                "status_cobranca": "",
+                "tipo_cobranca": "I",
+                "id_contrato_principal": "0",
+                "id_contrato_avulso": "",
+                "id_contrato": "13628",
+                "id_nota_gerada": "3911595",
+                "id_im_imovel": "",
+                "parcela_proporcional": "N",
+                "linha_digitavel": "36490.00092 00031.521305 00004.788378 9 00000000009990",
+                "duplicata": "",
+                "tipo_pagamento_cartao": "",
+                "id_sip": "",
+                "titulo_protestado": "N",
+                "desconto_condicional_valor": "0.00",
+                "gerencianet_token": "",
+                "validade_desconto_condicional": "0000-00-00",
+                "id_conta": "174",
+                "motivo_alteracao": "",
+                "id_remessa_alteracao": "",
+                "cancelamento_id_operador": "",
+                "baixa_id_operador": "0",
+                "titulo_importado": "N",
+                "origem_importacao": "",
+                "ultima_atualizacao": "2023-07-20 09:46:49",
+                "aguardando_confirmacao_pagamento": "N",
+                "parcelado_cartao": "N",
+                "pix_txid": "abf38120e65d49c89f513a65c1381376",
+                "id_nota_gerada_opc2": "3874522",
+                "id_nota_gerada_opc3": "",
+                "recebido_via_pix": "N"
+            },
+            {
+                "id_remessa": "0",
+                "gateway_link": "https://download.gerencianet.com.br/v1/315213_454033_DROCA2/315213-454033-LECHO6",
+                "nn_boleto": "568001222",
+                "boleto": "",
+                "data_inicial": "0000-00-00",
+                "data_final": "0000-00-00",
+                "id": "1680451",
+                "liberado": "S",
+                "filial_id": "1",
+                "status": "R",
+                "data_emissao": "2023-05-22",
+                "data_vencimento": "2023-06-12",
+                "valor": "99.90",
+                "obs": "de 10/05/2023 até 09/06/2023",
+                "valor_recebido": "99.90",
+                "valor_aberto": "0.00",
+                "id_cliente": "8615",
+                "pagamento_valor": "99.90",
+                "pagamento_data": "2023-06-07",
+                "id_carteira_cobranca": "15",
+                "credito_data": "2023-06-08",
+                "baixa_data": "2023-06-08 03:05:39",
+                "numero_parcela_recorrente": "44",
+                "documento": "3615944",
+                "id_saida": "3615944",
+                "tipo_recebimento": "Gateway",
+                "tipo_renegociacao": "",
+                "valor_cancelado": "0.00",
+                "data_cancelamento": "",
+                "id_mot_cancelamento": "",
+                "id_renegociacao": "",
+                "id_cobranca": "",
+                "previsao": "S",
+                "id_renegociacao_novo": "",
+                "libera_periodo": "N",
+                "impresso": "S",
+                "forma_recebimento": "R",
+                "arquivo_remessa_baixado": "",
+                "nparcela": "1",
+                "id_nota_gerada_opc4": "",
+                "status_cobranca": "",
+                "tipo_cobranca": "I",
+                "id_contrato_principal": "0",
+                "id_contrato_avulso": "",
+                "id_contrato": "13628",
+                "id_nota_gerada": "3801663",
+                "id_im_imovel": "",
+                "parcela_proporcional": "N",
+                "linha_digitavel": "36490.00043 00031.521305 00004.540332 1 00000000009990",
+                "duplicata": "",
+                "tipo_pagamento_cartao": "",
+                "id_sip": "",
+                "titulo_protestado": "N",
+                "desconto_condicional_valor": "0.00",
+                "gerencianet_token": "",
+                "validade_desconto_condicional": "0000-00-00",
+                "id_conta": "174",
+                "motivo_alteracao": "",
+                "id_remessa_alteracao": "",
+                "cancelamento_id_operador": "",
+                "baixa_id_operador": "0",
+                "titulo_importado": "N",
+                "origem_importacao": "",
+                "ultima_atualizacao": "2023-06-20 09:11:06",
+                "aguardando_confirmacao_pagamento": "N",
+                "parcelado_cartao": "N",
+                "pix_txid": "",
+                "id_nota_gerada_opc2": "3765083",
+                "id_nota_gerada_opc3": "",
+                "recebido_via_pix": "N"
+            }
+        ]
+    }//JSON.parse(responseLastBoletoPay)
+
+    //set values products
+    const serviceWatch = 39.9;
+    const serviceUol = 9.9;
+    let descriptionNewPlanObs = "1 COMBO MULTI 300 Promocional"//"{{valuePlanCurrent@descNewPlan}}"
+    let dateNowCancel = "18/08/2023"//"{{dateNowCancel}}"
+
+    //convert string boleto value in float
+    let valueNewBoleto = "R$ 129,99"//valueBoletoForProportional;
+    valueNewBoleto = replaceAll(valueNewBoleto, ",", ".");
+    valueNewBoleto = replaceAll(valueNewBoleto, "R$ ", "");
+    valueNewBoleto = parseFloat(valueNewBoleto);
+
+    //define finish period pay
+    let finPeriodPay = periodFinalPayment
+    let dayFinPeriodPay = finPeriodPay.substring(8);
+    dayFinPeriodPay = parseInt(dayFinPeriodPay)
+    dayFinPeriodPay = dayFinPeriodPay.toString()
+    if (dayFinPeriodPay.length == "1") {
+        dayFinPeriodPay = `0${dayFinPeriodPay}`
+    }
+    let monthFinPeriodPay = finPeriodPay.substring(5, 7);
+    let yearFinPeriodPay = finPeriodPay.substring(0, 4);
+    let formatFinPeriodPay = `${dayFinPeriodPay}/${monthFinPeriodPay}/${yearFinPeriodPay}`;
+
+    //define boleto observations
+    let periodNewPlan = `Proporcional do plano: ${descriptionNewPlanObs} de ${dateNowCancel} ate ${formatFinPeriodPay}`;
+    let diffPeriodNewPlan = `Dif. proporcional de ${dateNowCancel} ate ${formatFinPeriodPay}`;
+
+    // define lastdue with date due current
+    let datePay = responseBoleto.registros[0].data_vencimento;
+    let lastDueWhithCurretDatedue = defineLastDue(datePay)
+
+
+    //define total days in month
+    let dateCurrent = new Date(datePay);
+    let year = dateCurrent.getFullYear();
+    let month = dateCurrent.getMonth()+1;
+    console.log("Aquiiiiii", year, month);
+    let totalDaysInMonth = daysInMonth(month, year);
+
+    //formate date finPeriodPay to calculate
+    let dateDaysWillUseNewPlan = finPeriodPay;
+    let dayWillUse = dateDaysWillUseNewPlan.substring(8);
+    let monthWillUse = dateDaysWillUseNewPlan.substring(5, 7);
+    let yearWillUse = dateDaysWillUseNewPlan.substring(0, 4);
+    let formatDaysWillUseNewPlan = `${yearWillUse}-${monthWillUse}-${dayWillUse}`;
+
+    // calcule total days that will use newPlan
+    let dateDueCalculeDaysWillUseNewPlan = new Date(formatDaysWillUseNewPlan);
+    let currentDate = new Date();
+    let daysWillUseNewPlan = dateDueCalculeDaysWillUseNewPlan - currentDate;
+    daysWillUseNewPlan = (daysWillUseNewPlan / 1000 / 60 / 60 / 24 + 2).toFixed();
+    
+    if (daysWillUseNewPlan < 0) {
+        daysWillUseNewPlan = daysWillUseNewPlan * - 1
+    }
+
+
+    //calcule proportional products
+    let proportionalWatch = parseFloat(((serviceWatch / totalDaysInMonth) * daysWillUseNewPlan).toFixed(2));
+    let proportionalUol = parseFloat(((serviceUol / totalDaysInMonth) * daysWillUseNewPlan).toFixed(2));
+
+    //calcule proportional value new plan
+    let valueProportionalNewPlan = parseFloat(((valueNewBoleto / totalDaysInMonth) * daysWillUseNewPlan).toFixed(2));
+
+    //calcule proportional without products watch and uol
+    let proportionalWithNoSerice = (valueProportionalNewPlan - (proportionalWatch + proportionalUol)).toFixed(2);
+
+    //calcule scm and sci new boleto
+    let scmNewBoleto = (proportionalWithNoSerice * 0.6).toFixed(2);
+    let sciNewBoleto = (proportionalWithNoSerice * 0.4).toFixed(2);
+
+    //format texto to ixc
+    let proportionalUolComma = proportionalUol.toString();
+    proportionalUolComma = replaceAll(proportionalUolComma, ".", ",");
+    let proportionalWatchComma = proportionalWatch.toString();
+    proportionalWatchComma = replaceAll(proportionalWatchComma, ".", ",");
+    let sciNewBoletoComma = sciNewBoleto.toString();
+    sciNewBoletoComma = replaceAll(sciNewBoletoComma, ".", ",");
+    let scmNewBoletoComma = scmNewBoleto.toString();
+    scmNewBoletoComma = replaceAll(scmNewBoletoComma, ".", ",");
+
+    console.log( {
+        //variables test
+        totalDaysInMonth,
+        periodInitialPayment,
+        periodFinalPayment,
+        formatFinPeriodPay,
+        currentDate,
+        valueProportionalNewPlan,
+
+        //variables used
+        daysWillUseNewPlan,
+        periodNewPlan,
+        sciNewBoletoComma,
+        proportionalUolComma,
+        proportionalWatchComma,
+        scmNewBoleto,
+        sciNewBoleto,
+        proportionalUol,
+        diffPeriodNewPlan,
+        proportionalWatch,
+        scmNewBoletoComma,
+    });
+    return {
+        //variables test
+        totalDaysInMonth,
+        periodInitialPayment,
+        periodFinalPayment,
+        formatFinPeriodPay,
+        currentDate,
+        valueProportionalNewPlan,
+
+        //variables used
+        daysWillUseNewPlan,
+        periodNewPlan,
+        sciNewBoletoComma,
+        proportionalUolComma,
+        proportionalWatchComma,
+        scmNewBoleto,
+        sciNewBoleto,
+        proportionalUol,
+        diffPeriodNewPlan,
+        proportionalWatch,
+        scmNewBoletoComma,
+    }
+//}
+
+//define daysInMonth
+function daysInMonth(month, year) {
+    return new Date(year, month, 0).getDate();
+}
+
+//define replace all
+function replaceAll(text, value, replacer) {
+    while (text.includes(value)) {
+        text = text.replace(value, replacer);
+    }
+    return text;
+}
+
+//define function to last due 
+function defineLastDue(date) {
+    let day = date.substring(8, )
+    let year = date.substring(0, 4)
+    let month = date.substring(5, 7)
+    month = parseInt(month) - 1
+    month = month.toString()
+    if (month != 10 || month != 11 || month != 12) {
+        month = `0${month}`
+    }
+    if (month == 0) {
+        month = "12"
+        year = parseInt(year) - 1
+        year = year.toString()
+    }
+    let definedDateLastDue = `${year}-${month}-${day}`
+    return definedDateLastDue
+}

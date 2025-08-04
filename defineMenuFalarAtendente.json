@@ -1,0 +1,81 @@
+{
+  "recipient_type": "individual",
+  "type": "interactive",
+  "interactive": {
+    "type": "list",
+    "body": {
+      "text": "Para que eu possa te *direcionar* ao *setor correto*, selecione qual *assunto* você precisa resolver:"
+    },
+    "action": {
+      "button": "📖 Opções:",
+      "sections": [
+        {
+          "title": "ASSUNTO FINANCEIRO 💰",
+          "rows": [
+            {
+              "id": "ID 1.1",
+              "title": "Duvidas na fatura",
+              "description": ""
+            },
+            {
+              "id": "ID 1.2",
+              "title": "2ª via de boletos",
+              "description": ""
+            },
+            {
+              "id": "ID 1.3",
+              "title": "Acordo financeiro",
+              "description": ""
+            },
+            {
+              "id": "ID 1.4",
+              "title": "Trocar titularidade",
+              "description": ""
+            }
+          ]
+        },
+        {
+          "title": "ASSUNTO COMERCIAL 🧑‍💻",
+          "rows": [
+            {
+              "id": "ID 1.5",
+              "title": "Quero contratar",
+              "description": ""
+            },
+            {
+              "id": "ID 1.6",
+              "title": "Duvidas contratação",
+              "description": ""
+            },
+            {
+              "id": "ID 1.7",
+              "title": "Mudar o plano",
+              "description": ""
+            }
+
+          ]
+        },
+        {
+          "title": "ASSUNTO DE CONEXÃO 📡",
+          "rows": [
+            {
+              "id": "ID 1.8",
+              "title": "Problema na conexão",
+              "description": ""
+            },
+            {
+              "id": "ID 1.9",
+              "title": "Mudar ponto ou endereço",
+              "description": ""
+            },
+            {
+              "id": "ID 1.10",
+              "title": "Mudar senha do wi-fi",
+              "description": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

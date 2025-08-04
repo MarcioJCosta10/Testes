@@ -1,0 +1,105 @@
+let response = {
+  "page": "1",
+  "total": "2",
+  "registros": [
+      {
+          "id_resposta": "0",
+          "cliente": "",
+          "login": "",
+          "latitude": "",
+          "longitude": "",
+          "origem_endereco_estrutura": "",
+          "id": "344099",
+          "tipo": "C",
+          "status_sla": "",
+          "id_cliente": "13203",
+          "titulo": "(Chatbot - Sorteio) - Indicacao de Cliente",
+          "data_criacao": "2022-07-01 15:32:54",
+          "data_ultima_alteracao": "2022-07-01 15:32:54",
+          "status": "OSAB",
+          "su_status": "EP",
+          "prioridade": "M",
+          "id_ticket_setor": "9",
+          "mensagens_nao_lida_sup": "0",
+          "id_ticket_origem": "",
+          "id_usuarios": "0",
+          "mensagens_nao_lida_cli": "1",
+          "protocolo": "2022079525",
+          "id_wfl_processo": "33",
+          "token": "65254a6dce41d1d5e1d485753ab3d921c745af46",
+          "id_su_diagnostico": "0",
+          "origem_endereco": "C",
+          "menssagem": "Indicacao de LEAD ID 5039 para participacao no sorteio do PIX R$1000,00",
+          "endereco": "",
+          "id_filial": "1",
+          "id_responsavel_tecnico": "227",
+          "id_assunto": "303",
+          "interacao_pendente": "I",
+          "id_evento_status_processo": "0",
+          "data_reservada": "0000-00-00",
+          "melhor_horario_reserva": "",
+          "id_canal_atendimento": "1",
+          "id_login": "0",
+          "id_contrato": "0",
+          "id_estrutura": "0",
+          "id_circuito": "0",
+          "origem_cadastro": "",
+          "ultima_atualizacao": "2022-07-01 15:32:55"
+      },
+      {
+          "id_resposta": "0",
+          "cliente": "",
+          "login": "",
+          "latitude": "",
+          "longitude": "",
+          "origem_endereco_estrutura": "",
+          "id": "344043",
+          "tipo": "C",
+          "status_sla": "",
+          "id_cliente": "13203",
+          "titulo": "(Chatbot - Sorteio) - Participacao no Sorteio de R$350,00 confirmada.",
+          "data_criacao": "2022-07-01 13:45:23",
+          "data_ultima_alteracao": "2022-07-01 13:45:23",
+          "status": "",
+          "su_status": "S",
+          "prioridade": "M",
+          "id_ticket_setor": "9",
+          "mensagens_nao_lida_sup": "0",
+          "id_ticket_origem": "",
+          "id_usuarios": "0",
+          "mensagens_nao_lida_cli": "0",
+          "protocolo": "2022079365",
+          "id_wfl_processo": "0",
+          "token": "59168bd1fc51eb05003a0131162074a6156dcdc2",
+          "id_su_diagnostico": "0",
+          "origem_endereco": "C",
+          "menssagem": "Participacao no Sorteio de 13 Anos confirmada.",
+          "endereco": "",
+          "id_filial": "1",
+          "id_responsavel_tecnico": "227",
+          "id_assunto": "303",
+          "interacao_pendente": "I",
+          "id_evento_status_processo": "0",
+          "data_reservada": "0000-00-00",
+          "melhor_horario_reserva": "",
+          "id_canal_atendimento": "1",
+          "id_login": "0",
+          "id_contrato": "0",
+          "id_estrutura": "0",
+          "id_circuito": "0",
+          "origem_cadastro": "",
+          "ultima_atualizacao": "2022-07-01 13:45:23"
+      }
+  ]
+}
+let control = []
+for (let i = 0 ; i < response.registros.length ; i++) {
+  control.push(response.registros[i].protocolo)
+}
+
+message = "Esses são os seus números da sorte para o sorteio do PIX de R$ 1.100,00: "
+for(j=0; j< control.length; j++) {
+  message += '\n'+'👉 '+control[j]
+}
+
+console.log(message)

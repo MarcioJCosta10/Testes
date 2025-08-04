@@ -1,0 +1,11 @@
+{
+   "type":"template",
+   "template":{
+      "namespace":"c046398c_78c2_4563_89bd_445a73ec013c",
+      "name":"avaliacao_google_avaliar",
+      "language":{
+         "code":"pt_BR",
+         "policy":"deterministic"
+      }
+   }
+ }

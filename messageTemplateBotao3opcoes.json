@@ -1,0 +1,46 @@
+{
+    "type":"template",
+    "template":{
+       "namespace":"c046398c_78c2_4563_89bd_445a73ec013c",
+       "name":"questiona_se_condominio",
+       "language":{
+          "code":"pt_BR",
+          "policy":"deterministic"
+       },
+       "components":[
+        {
+              "type": "button",
+              "sub_type": "quick_reply",
+              "index": 0,
+              "parameters": [
+                  {
+                      "type": "payload",
+                      "payload": "Caixa danificada"
+                  }
+              ]
+          },
+          {
+              "type": "button",
+              "sub_type": "quick_reply",
+              "index": 1,
+              "parameters": [
+                  {
+                      "type": "payload",
+                      "payload": "Cabo solto"
+                  }
+              ]
+          },
+          {
+              "type": "button",
+              "sub_type": "quick_reply",
+              "index": 2,
+              "parameters": [
+                {
+                    "type": "payload",
+                    "payload": "Caixa sem pintura"
+                }
+            ]
+        }
+      ]
+    }
+  }

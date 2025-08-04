@@ -1,0 +1,45 @@
+{
+    "type":"template",
+    "template":{
+       "namespace":"c046398c_78c2_4563_89bd_445a73ec013c",
+       "name":"message_blood_donatations_imagem",
+       "language":{
+          "code":"pt_BR",
+          "policy":"deterministic"
+       },
+       "components":[
+          {
+              "type": "body",
+              "parameters": [
+                  {
+                      "type": "text",
+                      "text": "{{contact.name}},{{Saudacao}}"
+                  }
+              ]
+          },
+          {
+              "type": "button",
+              "sub_type": "quick_reply",
+              "index": 0,
+              "parameters": [
+                  {
+                      "type": "payload",
+                      "payload": "Sim, adicionar."
+                  }
+              ]
+          },
+          {
+              "type": "button",
+              "sub_type": "quick_reply",
+              "index": 1,
+              "parameters": [
+                  {
+                      "type": "payload",
+                      "payload": "Não, revisar."
+                  }
+              ]
+          }          
+      ]
+    }
+  }
+

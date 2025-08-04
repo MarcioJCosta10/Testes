@@ -1,0 +1,341 @@
+{
+    "type": "application/vnd.lime.collection+json",
+    "resource": {
+        "total": 33,
+        "itemType": "application/vnd.iris.desk.attendant+json",
+        "items": [
+            {
+                "identity": "17rodrigosilva10%40gmail.com@blip.ai",
+                "fullName": "Rodrigo Silva do Espirito Santo",
+                "email": "17rodrigosilva10@gmail.com",
+                "teams": [
+                    "Rodrigo Silva"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "afogaca302%40gmail.com@blip.ai",
+                "fullName": "Adriana",
+                "email": "afogaca302@gmail.com",
+                "teams": [
+                    "Adriana Fogaça"
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "amandabbcardoso%40gmail.com@blip.ai",
+                "fullName": "Amanda Beatriz ",
+                "email": "amandabbcardoso@gmail.com",
+                "teams": [
+                    "Amanda B."
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "armanda.a.n.amorim%40gmail.com@blip.ai",
+                "fullName": "Armanda Amorim",
+                "email": "armanda.a.n.amorim@gmail.com",
+                "teams": [
+                    "Armanda A."
+                ],
+                "status": "Online",
+                "agentSlots": 0
+            },
+            {
+                "identity": "arthur.nascimento.maia94%40gmail.com@blip.ai",
+                "fullName": "Arthur Maia",
+                "email": "arthur.nascimento.maia94@gmail.com",
+                "teams": [
+                    "Arthur N"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "caah.tdp77%40gmail.com@blip.ai",
+                "fullName": "Caroline",
+                "email": "caah.tdp77@gmail.com",
+                "teams": [],
+                "status": "Online",
+                "agentSlots": 0
+            },
+            {
+                "identity": "caio_soap1%40hotmail.com@blip.ai",
+                "fullName": "Caio Pedroso",
+                "email": "caio_soap1@hotmail.com",
+                "teams": [
+                    "Vendas Fone"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "caiovieira002.cv%40gmail.com@blip.ai",
+                "fullName": "Caio Henrique Silva",
+                "email": "caiovieira002.cv@gmail.com",
+                "teams": [
+                    "LIberação de Serviço",
+                    "Caio H."
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "chatbots%40nmultifibra.com.br@blip.ai",
+                "fullName": "Chatbots N-Multifibra",
+                "email": "chatbots@nmultifibra.com.br",
+                "teams": [],
+                "status": "Offline"
+            },
+            {
+                "identity": "contato.cesar%40hotmail.com@blip.ai",
+                "fullName": "Cesar ",
+                "email": "contato.cesar@hotmail.com",
+                "teams": [
+                    "Cesar Bragança"
+                ],
+                "status": "Online",
+                "agentSlots": 0
+            },
+            {
+                "identity": "david.henrique.sanches%40gmail.com@blip.ai",
+                "fullName": "David Henrique",
+                "email": "david.henrique.sanches@gmail.com",
+                "teams": [
+                    "David H."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "eduardogarcon16%40gmail.com@blip.ai",
+                "fullName": "Eduardo Garçon ",
+                "email": "eduardogarcon16@gmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Eduardo G"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "emerson.felipe%40nmultifibra.com.br@blip.ai",
+                "fullName": "Emerson Felipe",
+                "email": "emerson.felipe@nmultifibra.com.br",
+                "teams": [
+                    "Emerson Pereira"
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "emerson-mix%40hotmail.com@blip.ai",
+                "fullName": "Emerson",
+                "email": "emerson-mix@hotmail.com",
+                "teams": [
+                    "Emerson Moreno"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "everson.santoss1999%40outlook.com@blip.ai",
+                "fullName": "Everson Alves ",
+                "email": "everson.santoss1999@outlook.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Everson"
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "felipecaetano2003%40gmail.com@blip.ai",
+                "fullName": "Felipe Gabriel",
+                "email": "felipecaetano2003@gmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Felipe Gabriel"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "fernandogomes263%40gmail.com@blip.ai",
+                "fullName": "Fernando Gomes de Oliveira",
+                "email": "fernandogomes263@gmail.com",
+                "teams": [
+                    "Fernando Gomes"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "guirodrigues1207%40gmail.com@blip.ai",
+                "fullName": "Guilherme Santos Rodrigues",
+                "email": "guirodrigues1207@gmail.com",
+                "teams": [
+                    "Guilherme S."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "ikazvyr%40gmail.com@blip.ai",
+                "fullName": "Dominic Dante",
+                "email": "ikazvyr@gmail.com",
+                "teams": [
+                    "Dominic Dante"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "isac_na%40hotmail.com@blip.ai",
+                "fullName": "Isac Alves",
+                "email": "isac_na@hotmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Isac A."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "jmsilvaa63%40gmail.com@blip.ai",
+                "fullName": "João Marcos",
+                "email": "jmsilvaa63@gmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "João M."
+                ],
+                "status": "Online",
+                "agentSlots": 0
+            },
+            {
+                "identity": "joaohjse%40gmail.com@blip.ai",
+                "fullName": "João Henrique de Jesus Silva",
+                "email": "joaohjse@gmail.com",
+                "teams": [
+                    "João H."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "juliam.moreno90%40hotmail.com@blip.ai",
+                "fullName": "Juliam Moreno",
+                "email": "juliam.moreno90@hotmail.com",
+                "teams": [
+                    "Juliam M."
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "lk.maia0505%40outlook.com@blip.ai",
+                "fullName": "Lucas maia de morais",
+                "email": "lk.maia0505@outlook.com",
+                "teams": [
+                    "Lucas Maia"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "marcio%40nmultifibra.com.br@blip.ai",
+                "fullName": "marcio@nmultifibra.com.br",
+                "email": "marcio@nmultifibra.com.br",
+                "teams": [
+                    "Financeiro"
+                ],
+                "status": "Invisible",
+                "agentSlots": 0
+            },
+            {
+                "identity": "marcos35vella%40gmail.com@blip.ai",
+                "fullName": "Marcos Vella",
+                "email": "marcos35vella@gmail.com",
+                "teams": [
+                    "Marcos Vella"
+                ],
+                "status": "Offline"
+            },
+            {
+                "identity": "nickss2002%40outlook.com@blip.ai",
+                "fullName": "Nicole Sousa",
+                "email": "nickss2002@outlook.com",
+                "teams": [
+                    "Nicole Sousa"
+                ],
+                "status": "Invisible",
+                "agentSlots": 0
+            },
+            {
+                "identity": "oliveiragabrielsantana%40gmail.com@blip.ai",
+                "fullName": "Gabriel Santana",
+                "email": "oliveiragabrielsantana@gmail.com",
+                "teams": [
+                    "Gabriel Santana"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "renanitaliacambi%40gmail.com@blip.ai",
+                "fullName": "Renan Cambi",
+                "email": "renanitaliacambi@gmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Renan C."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "tavaresfernanda300%40gmail.com@blip.ai",
+                "fullName": "Fernanda Tavares",
+                "email": "tavaresfernanda300@gmail.com",
+                "teams": [
+                    "Fernanda T."
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "thalesm225%40gmail.com@blip.ai",
+                "fullName": "Thales Mikael dos Santos Maciel",
+                "email": "thalesm225@gmail.com",
+                "teams": [
+                    "Vendas Fone",
+                    "Thales M"
+                ],
+                "status": "Offline",
+                "agentSlots": 0
+            },
+            {
+                "identity": "victorhugosilvalima03%40gmail.com@blip.ai",
+                "fullName": "Victor Hugo Silva Lima",
+                "email": "victorhugosilvalima03@gmail.com",
+                "teams": [],
+                "status": "Online",
+                "agentSlots": 0
+            },
+            {
+                "identity": "vitorl%40take.net@blip.ai",
+                "fullName": "Vitor Leles Vieira",
+                "email": "vitorl@take.net",
+                "teams": [
+                    "Marcos Vella"
+                ],
+                "status": "Online"
+            }
+        ]
+    },
+    "method": "get",
+    "status": "success",
+    "id": "12c87c23-93c5-46af-8da3-62d286386603",
+    "from": "postmaster@desk.msging.net/!iris-hosted-7",
+    "to": "whatsapphomologacao@msging.net/!iris-hosted-7-yftf220b",
+    "metadata": {
+        "#command.uri": "lime://whatsapphomologacao@msging.net/attendants",
+        "uber-trace-id": "1e84fcdee9fd099d%3A74691300b1a840bd%3A1e84fcdee9fd099d%3A1"
+    }
+}

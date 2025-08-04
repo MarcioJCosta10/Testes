@@ -1,0 +1,79 @@
+{
+  "recipient_type": "individual",
+  "type": "interactive",
+  "interactive": {
+    "type": "list",
+    "header": {
+      "type": "text",
+      "text": "Menu Assinantes"
+    },
+    "body": {
+      "text": "*Serviços e Benefícios para você!* 🚀"
+    },
+    "action": {
+      "button": "📖 Opções:",
+      "sections": [
+        {
+          "title": "Financeiro",
+          "rows": [
+            {
+              "id": "ID 1.1",
+              "title": "2ª Via de Boleto e PIX",
+              "description": "🧾 💠 Solicite a linha digitável ou o código PIX."
+            },
+            {
+              "id": "ID 1.2",
+              "title": "Liberação de Serviço",
+              "description": "⭕️ Envie o comprovante detalhado para o desbloqueio."
+            },
+            {
+              "id": "ID 1.3",
+              "title": "Alterar Plano",
+              "description": "🔄 Mude para o plano ideal para você e sua família!"
+            },
+            {
+              "id": "ID 1.4",
+              "title": "Fazer Acordo",
+              "description": "🏦 Vamos negociar? Estamos aqui para te ajudar!"
+            },
+            {
+              "id": "ID 1.5",
+              "title": "Alterar Senha",
+              "description": "🔒 Altere a senha da Central do Assinante."
+            },
+            {
+              "id": "ID 1.6",
+              "title": "Opções Telefone",
+              "description": "📣 Contrate um telefone fixo e fale ilimitado!"
+            }
+          ]
+        },
+        {
+          "title": "Suporte",
+          "rows": [
+            {
+              "id": "ID 2.1",
+              "title": "Realizar Suporte",
+              "description": "⚙️ Consulte como está a sua conexão e outros serviços."
+            },
+            {
+              "id": "ID 2.2",
+              "title": "Consulta de Visita",
+              "description": "👷‍♂️ Esperando nossa equipe? Consulte se está tudo certo."
+            }
+          ]
+        },
+        {
+          "title": "Benefícios",
+          "rows": [
+            {
+              "id": "ID 3.1",
+              "title": "Parceiros",
+              "description": "📺 Watch TV, 🏝 Thermas da Mata, 💰 Clube de Vantagens."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

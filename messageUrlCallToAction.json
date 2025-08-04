@@ -1,0 +1,16 @@
+{
+    "type":"interactive",
+    "interactive":{
+       "type":"cta_url",
+       "body":{
+          "text":"Acesse os dados para *pagamento via PIX*. 💠"
+       },
+       "action":{
+          "name":"cta_url",
+          "parameters":{
+             "display_text":"Pix Copia e Cola",
+             "url":"{{linkPagePix}}"
+          }
+       }
+    }
+ }

@@ -1,0 +1,89 @@
+{
+    "recipient_type": "individual",
+    "type": "interactive",
+    "interactive": {
+      "type": "list",
+      "header": {
+        "type": "text",
+        "text": "Menu principal 👷‍♂️"
+      },
+      "body": {
+        "text": "*Escolha a opção que você deseja!* 🚀"
+      },
+      "action": {
+        "button": "Opções:",
+        "sections": [
+          {
+            "title": "REDE",
+            "rows": [
+              {
+                "id": "ID 1.1",
+                "title": "Alívio de rede",
+                "description": "👷🏽‍♂️ Solicitar alivio na rede."
+              },
+              {
+                "id": "ID 1.2",
+                "title": "Sinal fora dos padrões",
+                "description": "📟 Informar sobre alterações no sinal da primária."
+              },
+              {
+                "id": "ID 1.3",
+                "title": "Rede fora dos padrões",
+                "description": "📡 Relatar que a rede está fora dos padrões."
+              },
+              {
+                "id": "ID 1.4",
+                "title": "Solicitação de CTOP",
+                "description": "🛰 Solictar uma CTOP"
+              },
+              {
+                "id": "ID 1.5",
+                "title": "CTOP sem sinal",
+                "description": " 📵 Informar sobre problemas com sinal da CTOP"
+              }
+            ]
+          },
+          {
+            "title": "CCO - Técnico",
+            "rows": [
+              {
+                "id": "ID 2.1",
+                "title": "Menu CCO",
+                "description": "📖 Consultar as opções de CCO."
+              }
+            ]
+          },
+          {
+            "title": "COMERCIAL",
+            "rows": [
+              {
+                "id": "ID 3.1",
+                "title": "Registrar indicação",
+                "description": "💰 Faça a indicação de uma nova contratação."
+              },
+              {
+                "id": "ID 3.2",
+                "title": "Consultar indicações",
+                "description": "💵 Consultar as indicações realizadas.",
+              },
+              {
+                "id": "ID 3.4",
+                "title": "Outros",
+                "description": "🔊 Relatar outros assuntos."
+              }
+            ]
+          },
+          {
+            "title": "FROTA",
+            "rows": [
+              {
+                "id": "ID 4.1",
+                "title": "Solicitar manutenção",
+                "description": "🧰 Abrir O.S para manutenção do carro."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
